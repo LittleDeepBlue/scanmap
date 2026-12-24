@@ -41,15 +41,43 @@ async function ask(kind,params){
   if(!r.ok)throw new Error('地址查詢服務回應 '+r.status);
   return r.json();
 }
-function tries(q){   // 愈查愈粗：完整地址 → 去掉門牌 → 去掉巷弄 → 鄉鎮市區
-  const s=q.replace(/\s+/g,' ').trim(),o=[[s,false]],add=t=>{t=t.trim();if(t.length>2&&!o.some(x=>x[0]===t))o.push([t,true])};
-  add(s.replace(/[\d０-９之\-－]+號.*$/,''));add(s.replace(/[\d０-９]+(巷|弄).*$/,''));
-  const d=s.match(/^(.*?[縣市都道府県](?:.*?[鄉鎮市區区町村]))/);if(d)add(d[1]);
-  return o;
+const TW='台北市 新北市 桃園市 台中市 台南市 高雄市 基隆市 新竹市 嘉義市 新竹縣 苗栗縣 彰化縣 南投縣 雲林縣 嘉義縣 屏東縣 宜蘭縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣'.split(' ');
+const tai=s=>s.replace(/臺/g,'台');
+// 把地址拆成縣市、鄉鎮市區、路、門牌；郵遞區號、里、鄰對查詢沒有幫助，先拿掉
+function splitAddr(raw){
+  let s=tai(raw.normalize('NFKC')).replace(/\s+/g,'').replace(/^(台灣|日本)[,、]?/,'').replace(/^〒?\d{3}(-?\d{2,4})?(?=\D)/,'').replace(/^(台灣|日本)/,'');
+  const city=TW.find(c=>s.startsWith(c));
+  if(!city){
+    if(/^.{2,3}縣/.test(s))s=s.replace('縣','県');
+    const area=(s.match(/^.{2,3}?[都道府県].+?[市区町村區](?![市区町村區])/)||[])[0]||'';
+    return{tw:false,all:s,town:s.replace(/[\d-]+(丁目|番地?|号|號|-|\d)*$/,''),area,num:/\d/.test(s)};
+  }
+  s=s.slice(city.length);
+  const dist=(s.match(/^.{1,3}?[鄉鎮市區](?![鄉鎮市區])/)||[''])[0];
+  s=s.slice(dist.length).replace(/^[^\d路街]{2,3}?[里村](?![路街])(?=.)/,'').replace(/^\d+鄰/,'').replace(/(\d)段/,(m,n)=>'零一二三四五六七八九'[n]+'段');
+  const road=(s.match(/^.+?(?:大道|路|街)(?:[一二三四五六七八九十]+段)?/)||[''])[0],lane=(s.match(/^.*?\d+巷/)||[''])[0];
+  return{tw:true,city,dist,rest:s,road,lane,num:/\d/.test(s)};
 }
-async function toGps(q){
-  for(const [t,rough] of tries(q)){const [r]=await ask('search',{q:t,limit:1,countrycodes:'tw,jp'});if(r)return{at:[+(+r.lat).toFixed(5),+(+r.lon).toFixed(5)],...(rough?{rough:true}:{})}}
-  return{};
+// 依序查：完整地址 → 名稱裡的地標（例如廟名）→ 巷 → 路 → 鄉鎮市區。前兩種算準確，其他標示為概略
+async function toGps(q,title=''){
+  const a=splitAddr(q),list=[],add=(text,kind,must)=>{if(text&&!list.some(x=>x.text===text))list.push({text,kind,must})};
+  if(a.tw){
+    const area=[a.dist,a.city].filter(Boolean).join(', '),must=a.dist||a.city,at=t=>t&&`${t}, ${area}`;
+    const spot=tai(title).split(/\s/)[0].replace(new RegExp(`^(${a.city}|${a.city.slice(0,2)})`),'').replace(new RegExp(`^(${a.dist||'-'}|${a.dist.slice(0,-1)||'-'})`),'');
+    add(at(a.rest),a.num?'door':'spot',[must]);
+    if(spot.length>2)add(at(spot),'spot',[must,spot]);
+    add(at(a.lane),'rough',[must]);add(at(a.road),'rough',[must]);add(area,'rough',[must]);
+  }else{add(a.all,a.num?'door':'spot',[]);add(a.town,'rough',[]);add(a.area,'rough',[])}
+  let near=null;
+  for(const {text,kind,must} of list){
+    if(near&&kind==='rough')break;
+    const all=await ask('search',{q:text,limit:5,addressdetails:1,countrycodes:a.tw?'tw':'jp'});
+    const r=all.find(r=>must.every(m=>tai(r.display_name||'').includes(m)));if(!r)continue;
+    const hit={at:[+(+r.lat).toFixed(5),+(+r.lon).toFixed(5)],by:text};
+    if(kind==='spot'||kind==='door'&&r.address?.house_number)return hit;
+    near||={...hit,rough:true};
+  }
+  return near;
 }
 async function toAddr([lat,lon]){
   const a=(await ask('reverse',{lat,lon,zoom:14})).address||{};
@@ -73,16 +101,17 @@ async function allModels(){
 
 async function main(){
   const read=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return{}}};
-  const old=read(cache),now={},show=[],hidden=[],warn=[],models=await allModels();
+  const old=read(cache),now={},show=[],hidden=[],warn=[],found=[],models=await allModels();
   // mod：內容最後變動的日期，給 sitemap 用；內容沒變就沿用上次的
   const today=new Date(Date.now()+288e5).toISOString().slice(0,10),before=read(out),past=new Map((Array.isArray(before)?before:[]).map(s=>[s.uid,s]));
   for(const m of models){
     const n=readName(m.name),t=readText(m.description);
     if(!t||!t.place){hidden.push(m.name);continue}
-    const key=t.at?t.at.join(','):t.place;let hit=now[key]||old[key];
+    const key=t.at?t.at.join(','):t.place;let hit=now[key]||old[key];if(hit&&!hit.at&&!hit.addr)hit=null;   // 以前查不到的，這次重查
     if(!hit)if(!t.at&&/^https?:/i.test(t.place))hit=null;
-      else try{hit=t.at?await toAddr(t.at):await toGps(t.place)}catch(e){warn.push(`${m.name}：${e.message}，下次更新會再試`)}
-    if(hit)now[key]=hit;
+      else try{hit=t.at?await toAddr(t.at):await toGps(t.place,n.name)}catch(e){warn.push(`${m.name}：${e.message}，下次更新會再試`)}
+    if(hit?.at||hit?.addr)now[key]=hit;
+    if(!t.at&&hit?.at)found.push(`${m.name}：${hit.rough?'概略位置':'準確位置'}（查到「${hit.by||t.place}」）`);
     const at=t.at||hit?.at||null;
     if(!at)warn.push(`${m.name}：找不到「${t.place}」的位置，請改寫地址或改填 GPS`);
     const im=(m.thumbnails?.images||[]).filter(i=>i.url).sort((a,b)=>a.width-b.width);
@@ -93,11 +122,11 @@ async function main(){
   }
   show.sort((a,b)=>b.date.localeCompare(a.date));
   fs.writeFileSync(out,JSON.stringify(show,null,1)+'\n');fs.writeFileSync(cache,JSON.stringify(now,null,1)+'\n');
-  const md=[`## 更新結果`,`Sketchfab 共 ${models.length} 件，網站顯示 **${show.length}** 件。`,...(warn.length?['','### 需要處理',...warn.map(w=>'- '+w)]:[]),...(hidden.length?['',`### 說明欄沒有「位置」，所以沒有顯示（${hidden.length} 件）`,...hidden.map(w=>'- '+w)]:[])].join('\n');
+  const md=[`## 更新結果`,`Sketchfab 共 ${models.length} 件，網站顯示 **${show.length}** 件。`,...(warn.length?['','### 需要處理',...warn.map(w=>'- '+w)]:[]),...(found.length?['','### 用地址查到的位置',...found.map(w=>'- '+w)]:[]),...(hidden.length?['',`### 說明欄沒有「位置」，所以沒有顯示（${hidden.length} 件）`,...hidden.map(w=>'- '+w)]:[])].join('\n');
   console.log(md);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md+'\n');
   for(const w of warn)console.log('::warning::'+w);
 }
-module.exports={readName,readText};
+module.exports={readName,readText,splitAddr};
 if(require.main===module)main().catch(e=>{console.log(`::error::這次沒有更新，網站保留上次的資料。原因：${e.message}`);process.exitCode=1}).then(()=>{
   // 就算 Sketchfab 連不上，也用上次的資料產生 sitemap 和單頁
   try{console.log(`sitemap 共 ${require('./seo.js').build()} 個網址`)}catch(e){console.log(`::error::sitemap 和 SEO 資訊沒有產生。原因：${e.message}`);process.exitCode=1}
