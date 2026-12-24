@@ -74,6 +74,8 @@ async function allModels(){
 async function main(){
   const read=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return{}}};
   const old=read(cache),now={},show=[],hidden=[],warn=[],models=await allModels();
+  // mod：內容最後變動的日期，給 sitemap 用；內容沒變就沿用上次的
+  const today=new Date(Date.now()+288e5).toISOString().slice(0,10),before=read(out),past=new Map((Array.isArray(before)?before:[]).map(s=>[s.uid,s]));
   for(const m of models){
     const n=readName(m.name),t=readText(m.description);
     if(!t||!t.place){hidden.push(m.name);continue}
@@ -85,7 +87,9 @@ async function main(){
     if(!at)warn.push(`${m.name}：找不到「${t.place}」的位置，請改寫地址或改填 GPS`);
     const im=(m.thumbnails?.images||[]).filter(i=>i.url).sort((a,b)=>a.width-b.width);
     const up=new Date((m.publishedAt||m.createdAt||'').replace(/\.\d+$/,'')+'Z'),day=isNaN(up)?'':new Date(+up+288e5).toISOString().slice(0,10).replace(/-/g,'');
-    show.push({uid:m.uid,name:n.name,date:n.date||day,at,addr:t.at?hit?.addr||'':/^https?:/i.test(t.place)?'':t.place,rough:t.rough||!!hit?.rough,desc:t.desc,kind:n.kind,art:n.art,thumb:(im.find(i=>i.width>=200)||im.at(-1))?.url||''});
+    const item={uid:m.uid,name:n.name,date:n.date||day,at,addr:t.at?hit?.addr||'':/^https?:/i.test(t.place)?'':t.place,rough:t.rough||!!hit?.rough,desc:t.desc,kind:n.kind,art:n.art,thumb:(im.find(i=>i.width>=200)||im.at(-1))?.url||'',img:(im.find(i=>i.width>=1000)||im.at(-1))?.url||''};
+    const {mod,...same}=past.get(m.uid)||{};
+    show.push({...item,mod:mod&&JSON.stringify(same)===JSON.stringify(item)?mod:today});
   }
   show.sort((a,b)=>b.date.localeCompare(a.date));
   fs.writeFileSync(out,JSON.stringify(show,null,1)+'\n');fs.writeFileSync(cache,JSON.stringify(now,null,1)+'\n');
@@ -94,4 +98,7 @@ async function main(){
   for(const w of warn)console.log('::warning::'+w);
 }
 module.exports={readName,readText};
-if(require.main===module)main().catch(e=>{console.log(`::error::這次沒有更新，網站保留上次的資料。原因：${e.message}`);process.exit(1)});
+if(require.main===module)main().catch(e=>{console.log(`::error::這次沒有更新，網站保留上次的資料。原因：${e.message}`);process.exitCode=1}).then(()=>{
+  // 就算 Sketchfab 連不上，也用上次的資料產生 sitemap 和單頁
+  try{console.log(`sitemap 共 ${require('./seo.js').build()} 個網址`)}catch(e){console.log(`::error::sitemap 和 SEO 資訊沒有產生。原因：${e.message}`);process.exitCode=1}
+});

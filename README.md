@@ -1,4 +1,6 @@
-# 石獅子、狛犬和其他
+# 小深藍的掃描地圖
+
+石獅子、狛犬和其他
 
 純靜態網站，放在 GitHub Pages，不用資料庫。
 
@@ -41,12 +43,28 @@
 - Sketchfab 連不上時，網站會保留上次的資料。
 - 連續 60 天沒有任何更動，GitHub 會停掉每天的自動更新，到 Actions 頁面重新啟用就好。
 
+## 搜尋引擎（SEO）
+
+每次更新網站時會自動產生，不用手動維護：
+
+- `sitemap.xml`：https://littledeepblue.github.io/scanmap/sitemap.xml
+- 每件掃描一個單頁 `scans/<Sketchfab 編號>/`，有自己的標題、說明和分享縮圖
+- 首頁裡給搜尋引擎讀的掃描清單
+
+這些檔案只會放到網站上，不會出現在 GitHub 的檔案列表。
+
+網站名稱與介紹文字在 `index.html` 最上面，單頁的格式在 `scripts/seo.js`。
+
 ## 檔案說明
 
 | 檔案 | 用途 |
 |---|---|
 | `index.html` | 網頁畫面，顏色在最上面幾行 |
 | `scripts/update.js` | 從 Sketchfab 同步資料的程式 |
+| `scripts/seo.js` | 產生 sitemap 和每件掃描單頁的程式 |
+| `page.css` | 每件掃描單頁的樣式 |
+| `favicon.svg`、`favicon.png`、`apple-touch-icon.png` | LOGO 與頁籤圖示 |
+| `og.png` | 分享到社群時的預覽圖 |
 | `.github/workflows/site.yml` | 自動更新與部署的設定 |
 | `data/models.json`、`data/places.json` | 自動產生，不用改 |
 | `data/land.json`、`data/admin.json`、`fonts/` | 地圖資料與字型 |
