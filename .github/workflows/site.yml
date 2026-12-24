@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 19 * * *'   # 每天台灣時間凌晨 3:17
 permissions:
   contents: write
   pages: write
@@ -17,15 +19,15 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: 地址與 GPS 互相轉換
-        run: node scripts/locate.js
+      - name: 從 Sketchfab 同步資料
+        run: node scripts/update.js
         continue-on-error: true
-      - name: 存回轉換結果
+      - name: 存回同步結果
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/places.json
-          git diff --cached --quiet || (git commit -m "更新地址與座標" && git push)
+          git add data/models.json data/places.json
+          git diff --cached --quiet || (git commit -m "從 Sketchfab 更新資料" && git push)
         continue-on-error: true
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

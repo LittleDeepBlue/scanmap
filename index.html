@@ -118,7 +118,7 @@ main{position:absolute;inset:0;overflow:hidden}
 #view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ph{display:grid;justify-items:center;gap:14px;padding:16px;text-align:center}.ph svg{width:min(330px,62vw);max-height:44vh}
 .ph p{margin:0;font-size:15px}
-.info{padding:12px 20px 14px;max-height:34%;overflow:auto}.info p{margin:0 0 6px}
+.info{padding:12px 20px 14px;max-height:34%;overflow:auto}.info p{margin:0 0 6px;white-space:pre-line}
 #links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;font-size:15px;color:var(--soft)}
 .info a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--soft);color:var(--ink);text-decoration:none;border-radius:2px;font-size:15px}.info a:hover{background:var(--tint)}.ph a{color:inherit;text-underline-offset:4px}
 @media(max-width:760px){
@@ -138,7 +138,6 @@ main{position:absolute;inset:0;overflow:hidden}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="parse.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -304,25 +303,13 @@ new MutationObserver(recolor).observe(document.documentElement,{attributes:true,
 /* ---------- 列表、篩選、圖釘 ---------- */
 let all=[],kind='',cur=null;const pins=L.layerGroup().addTo(map);
 const hits=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!kind||s.kind===kind)&&(s.name+s.addr+s.desc).toLowerCase().includes(q))};
-// 小圖：先用 statues.md 的「縮圖」，沒有就向 Sketchfab 要，都沒有才用插圖
-const pic=s=>s.thumb?`<img src="${esc(s.thumb)}" alt="">`:face(s.art);
-let noThumb=false;
-async function getThumb(s){
-  if(s.thumb||!s.uid||s.asked||noThumb)return;s.asked=true;
-  try{
-    const r=await fetch('https://api.sketchfab.com/v3/models/'+s.uid);if(!r.ok)return;
-    const im=(await r.json()).thumbnails.images.sort((a,b)=>a.width-b.width),u=(im.find(i=>i.width>=200)||im.at(-1)).url;
-    if(!/^https:\/\/media\.sketchfab\.com\//.test(u))return;
-    s.thumb=u;const e=$('list').querySelector(`[data-id="${s.id}"] .pic`);if(e)e.innerHTML=pic(s);
-  }catch(e){}
-}
+// 小圖：Sketchfab 的縮圖，讀不到就用插圖
+const pic=s=>s.thumb?`<img src="${esc(s.thumb)}" alt="" loading="lazy">`:face(s.art);
 $('list').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=all.find(s=>s.id===e.target.closest('button').dataset.id);s.thumb='';e.target.parentNode.innerHTML=face(s.art)}},true);
-const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seen.unobserve(e.target);const s=all.find(s=>s.id===e.target.dataset.id);if(s)getThumb(s)}},{rootMargin:'200px'});
 function drawList(){
   const z=map.getSize(),b=L.latLngBounds(map.containerPointToLatLng([side(),z.y]),map.containerPointToLatLng([z.x,0])),r=hits().filter(s=>!$('inview').checked||s.at&&b.contains(s.at));
   $('count').textContent=`共 ${r.length} 件`;
-  $('list').innerHTML=r.map(s=>`<li><button data-id="${esc(s.id)}" aria-current="${s===cur}"><span class="pic">${pic(s)}</span><span><b>${esc(s.name)}</b><small>${esc(s.addr||s.kind)}${s.at?'':s.query?'（找不到位置）':'（尚未定位）'}</small></span></button></li>`).join('')||'<li class="none">這裡沒有符合的雕像，換個關鍵字或移動地圖看看。</li>';
-  seen.disconnect();$('list').querySelectorAll('[data-id]').forEach(e=>seen.observe(e));
+  $('list').innerHTML=r.map(s=>`<li><button data-id="${esc(s.id)}" aria-current="${s===cur}"><span class="pic">${pic(s)}</span><span><b>${esc(s.name)}</b><small>${esc(s.addr||s.kind)}${s.at?'':'（找不到位置）'}</small></span></button></li>`).join('')||`<li class="none">${all.length?'這裡沒有符合的雕像，換個關鍵字或移動地圖看看。':'目前還沒有掃描資料。'}</li>`;
 }
 function drawPins(){
   pins.clearLayers();pinSpots=[];const groups=[];
@@ -352,15 +339,21 @@ map.zoomIn=()=>zoomBy(1);map.zoomOut=()=>zoomBy(-1);
 let blocked=false;
 const still=s=>`<div class="ph">${body(s.art)}<p>${s.uid?`這個預覽頁不能載入 Sketchfab，放上 GitHub Pages 後會在這裡顯示模型。<br><a target="_blank" rel="noopener" href="https://sketchfab.com/3d-models/${s.uid}">先到 Sketchfab 看這個模型</a>`:'還沒有填 Sketchfab 連結'}</p></div>`;
 // 嵌入被擋時（例如 Claude 預覽頁），改顯示插圖
-document.addEventListener('securitypolicyviolation',e=>{if(/openfreemap/.test(e.blockedURI)){street='blocked';near()}else if(/api\.sketchfab/.test(e.blockedURI))noThumb=true;else if(/sketchfab/.test(e.blockedURI)){blocked=true;if(cur)$('view').innerHTML=still(cur)}});
+document.addEventListener('securitypolicyviolation',e=>{if(/openfreemap/.test(e.blockedURI)){street='blocked';near()}else if(/\/\/sketchfab/.test(e.blockedURI)){blocked=true;if(cur)$('view').innerHTML=still(cur)}});
 function open(s,push=true){
   cur=s;$('card').hidden=false;$('name').textContent=s.name;$('where').textContent=[s.kind,s.addr,s.date.replace(/(....)(..)(..)/,'$1.$2.$3')].filter(Boolean).join('，');
   $('desc').textContent=s.desc;$('desc').hidden=!s.desc;
   $('view').innerHTML=s.uid&&!blocked?`<iframe title="${esc(s.name)} 3D 模型" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${s.uid}/embed?autostart=1&dnt=1"></iframe>`:still(s);
-  $('links').innerHTML=s.at?`<span>${s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', ')}</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:'尚未定位';
+  $('links').innerHTML=s.at?`<span>${s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', ')}</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:'找不到位置';
   if(s.at){const wide=innerWidth>1100,z=Math.max(map.getZoom(),7.5),p=map.project(s.at,z);p.x+=((wide?584:0)-side())/2;map.setView(map.unproject(p,z),z,{animate:!calm})}
   if(push)history.replaceState(null,'','#'+s.id);
-  draw();$('list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+  draw();showInList();
+}
+// 只捲動列表區塊本身，不動整個頁面（手機上列表跟著頁面走，所以不捲）
+function showInList(){
+  const l=$('list'),e=l.querySelector('[aria-current=true]');if(!e||l.scrollHeight<=l.clientHeight)return;
+  const a=l.getBoundingClientRect(),b=e.getBoundingClientRect();
+  if(b.top<a.top)l.scrollTop-=a.top-b.top;else if(b.bottom>a.bottom)l.scrollTop+=b.bottom-a.bottom;
 }
 function shut(){cur=null;$('card').hidden=true;$('view').innerHTML='';history.replaceState(null,'','#');draw()}
 $('close').onclick=shut;
@@ -370,10 +363,9 @@ $('q').oninput=draw;$('inview').onchange=drawList;
 document.querySelector('.kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);draw()};
 map.on('zoomend',drawPins).on('moveend',()=>{if($('inview').checked)drawList()});
 
-const text=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
-Promise.all([text('data/statues.md'),text('data/places.json').then(JSON.parse).catch(()=>({}))]).then(([t,places])=>{
-  // 日期新的在上；同一天照檔案順序，沒填日期的排最後
-  all=parse(t,places).sort((a,b)=>b.date.localeCompare(a.date));draw();const s=all.find(s=>'#'+s.id===location.hash);if(s)open(s,false);
+fetch('data/models.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(list=>{
+  // 資料由 scripts/update.js 從 Sketchfab 產生，已依日期排好，最新的在上
+  all=list.map(s=>({...s,id:'m-'+s.uid}));draw();const s=all.find(s=>'#'+s.id===location.hash);if(s)open(s,false);
 }).catch(()=>{$('count').textContent='讀不到雕像資料';});
 }
 </script>
