@@ -34,6 +34,40 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "19b997f793684bfc967a683c4bcee13c",
+  "name": "手向山八幡宮北鳥居 狛犬",
+  "date": "20240204",
+  "at": [
+   34.68799836327658,
+   135.8446512101945
+  ],
+  "addr": "奈良縣奈良市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/19b997f793684bfc967a683c4bcee13c/thumbnails/b140431512aa4eceb79808b969cdf79b/1b6214881c2e4129b4214e5600df165e.jpeg",
+  "img": "https://media.sketchfab.com/models/19b997f793684bfc967a683c4bcee13c/thumbnails/b140431512aa4eceb79808b969cdf79b/7f36afeaba8943f4b52bcc5da2c2c5ef.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "b5cdc18a6e7b4f73a632f90198cb8929",
+  "name": "稻荷伏見神寶神社 石獅子",
+  "date": "20230704",
+  "at": [
+   34.966582097574666,
+   135.77695663042175
+  ],
+  "addr": "京都府京都市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/b5cdc18a6e7b4f73a632f90198cb8929/thumbnails/f0b0896d51ef48b79d864a88878e24e0/11359feb71a84a859ac7b8341909913f.jpeg",
+  "img": "https://media.sketchfab.com/models/b5cdc18a6e7b4f73a632f90198cb8929/thumbnails/f0b0896d51ef48b79d864a88878e24e0/4e251eab519c42d2b6541b589d6a29d6.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "c914463cbf644ca18979adf2e074c551",
   "name": "北投溫泉博物館 湯守觀音",
   "date": "20230625",
@@ -48,6 +82,40 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/c914463cbf644ca18979adf2e074c551/thumbnails/b06f3d64019a478e98d70ca2ccd08bde/f35c6e17412f4ecb9c5a705d8b3ec78f.jpeg",
   "img": "https://media.sketchfab.com/models/c914463cbf644ca18979adf2e074c551/thumbnails/b06f3d64019a478e98d70ca2ccd08bde/c93628e4a2ee43098b3a77450b409685.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "a0d22fde78914976a8ab39234e573512",
+  "name": "圓山自然景觀公園 雕像",
+  "date": "20230520",
+  "at": [
+   25.07526105562081,
+   121.52228739894035
+  ],
+  "addr": "台北市中山區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/a0d22fde78914976a8ab39234e573512/thumbnails/d8208609938744f6b8a1a06db2320b9f/eaf9219698c1430396499efe6e216b6e.jpeg",
+  "img": "https://media.sketchfab.com/models/a0d22fde78914976a8ab39234e573512/thumbnails/d8208609938744f6b8a1a06db2320b9f/228c0d1b8d5d40699acb17fbe6af5e41.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "5720bc2884734bf594f19d8bd13a8a46",
+  "name": "宜蘭梅花湖 手掌雕像",
+  "date": "20230211",
+  "at": [
+   24.645158708951566,
+   121.73079350855939
+  ],
+  "addr": "宜蘭縣冬山鄉",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/5720bc2884734bf594f19d8bd13a8a46/thumbnails/d770df235143428480f8cb112e84248a/1cf2cc2447ee4cb3ba8b65012d139523.jpeg",
+  "img": "https://media.sketchfab.com/models/5720bc2884734bf594f19d8bd13a8a46/thumbnails/d770df235143428480f8cb112e84248a/4894ef434b144917b175b1683151380c.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -136,6 +204,23 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "96c543d06ea547f98a7bd57ad5174a50",
+  "name": "汐止拱北殿 石獅子",
+  "date": "20200930",
+  "at": [
+   25.09466813880306,
+   121.64209543743073
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/96c543d06ea547f98a7bd57ad5174a50/thumbnails/6acb06d48e4440699cd37f2aaa118daa/e234d8523c3a40ab9de54dc51e5c6a92.jpeg",
+  "img": "https://media.sketchfab.com/models/96c543d06ea547f98a7bd57ad5174a50/thumbnails/6acb06d48e4440699cd37f2aaa118daa/1868a283951748459ab3110e057b6b26.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "83008bcb993e4e289e653bac31b78d6e",
   "name": "汐止五谷金聖殿 石獅子",
   "date": "20200930",
@@ -150,6 +235,23 @@
   "art": "石獅子",
   "thumb": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/77adfebc71f64515958a36079797ad37/c95b9c69d069464c8f3f7f3cc3a4763f.jpeg",
   "img": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/77adfebc71f64515958a36079797ad37/cc536090c473463b8a8e1ec628618da4.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "932c9d2a0800410aaad6390976571945",
+  "name": "汐止忠義殿 石獅子",
+  "date": "20190125",
+  "at": [
+   25.06731316681881,
+   121.65727163696567
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/ac027a278f3b47c78ccebb5212e9ca1c/8949ea4e8a154f66a3dec2cd58891456.jpeg",
+  "img": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/ac027a278f3b47c78ccebb5212e9ca1c/49a8bb1bfdc3406b895aea26fec1d805.jpeg",
   "mod": "2026-12-24"
  }
 ]
