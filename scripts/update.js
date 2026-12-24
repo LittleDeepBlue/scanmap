@@ -79,8 +79,18 @@ async function toGps(q,title=''){
   }
   return near;
 }
+// 台灣：依序看各個欄位，挑出鄉鎮市區；層級 14 查不到就查細一點（16、18）
+const AREA=['city_district','district','suburb','town','city','municipality','village','county'];
+const districtOf=a=>AREA.map(k=>tai(a[k]||'')).find(v=>/^.{1,3}[鄉鎮市區]$/.test(v)&&!TW.includes(v)&&!/社區|園區/.test(v));
 async function toAddr([lat,lon]){
-  const a=(await ask('reverse',{lat,lon,zoom:14})).address||{};
+  const look=async zoom=>(await ask('reverse',{lat,lon,zoom})).address||{};
+  let a=await look(14);
+  if(a.country_code==='tw'){
+    const county=x=>Object.values(x).map(v=>tai(String(v))).find(v=>TW.includes(v));
+    let city=county(a),dist=districtOf(a);const seen=[a];
+    for(const zoom of [16,18]){if(dist)break;const b=await look(zoom);seen.push(b);city||=county(b);dist=districtOf(b)}
+    if(city||dist)return{addr:(city||'')+(dist||''),...(dist?{}:{note:JSON.stringify(seen)})};
+  }
   const p=[a.state||a.province||a.county,a.city||a.town||a.municipality||a.village,a.suburb||a.city_district||a.town].filter(Boolean);
   return{addr:[...new Set(p)].slice(0,2).join('').replace(/臺/g,'台')};
 }
@@ -108,8 +118,12 @@ async function main(){
     const n=readName(m.name),t=readText(m.description);
     if(!t||!t.place){hidden.push(m.name);continue}
     const key=t.at?t.at.join(','):t.place;let hit=now[key]||old[key];if(hit&&!hit.at&&!hit.addr)hit=null;   // 以前查不到的，這次重查
+    // 台灣地點以前只查到縣市的也重查；查詢失敗就沿用舊的
+    const stale=hit;if(t.at&&!now[key]&&TW.includes(hit?.addr))hit=null;
     if(!hit)if(!t.at&&/^https?:/i.test(t.place))hit=null;
       else try{hit=t.at?await toAddr(t.at):await toGps(t.place,n.name)}catch(e){warn.push(`${m.name}：${e.message}，下次更新會再試`)}
+    hit||=stale;
+    if(hit?.note){console.log(`${m.name} 查不到鄉鎮市區，地圖服務回傳：${hit.note}`);delete hit.note}
     if(hit?.at||hit?.addr)now[key]=hit;
     if(!t.at&&hit?.at)found.push(`${m.name}：${hit.rough?'概略位置':'準確位置'}（查到「${hit.by||t.place}」）`);
     const at=t.at||hit?.at||null;
