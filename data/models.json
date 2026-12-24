@@ -1,8 +1,195 @@
 [
  {
+  "uid": "d0669c6f9b2b47e8a57d7333fbb6428a",
+  "name": "宜蘭員山神社 狛犬",
+  "date": "20261205",
+  "at": [
+   24.745739100237152,
+   121.72058450098876
+  ],
+  "addr": "宜蘭縣員山鄉",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/d0669c6f9b2b47e8a57d7333fbb6428a/thumbnails/a0beebcb70024385b99c112d79c29d67/84e967d3fb30451eac51886178a2a702.jpeg",
+  "img": "https://media.sketchfab.com/models/d0669c6f9b2b47e8a57d7333fbb6428a/thumbnails/a0beebcb70024385b99c112d79c29d67/987ab8d5566f4a6490d8bdb64172aae9.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "d6c7ae01da1d4cad99cedc8f102e5cc8",
+  "name": "大溪神社 石獅子",
+  "date": "20261108",
+  "at": [
+   24.884350942644524,
+   121.28457246335918
+  ],
+  "addr": "桃園市大溪區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/d6c7ae01da1d4cad99cedc8f102e5cc8/thumbnails/4017b54ff273486d94dd20f1b126a4f6/2d0a7396a20641908a2d09ea6f5fe36d.jpeg",
+  "img": "https://media.sketchfab.com/models/d6c7ae01da1d4cad99cedc8f102e5cc8/thumbnails/4017b54ff273486d94dd20f1b126a4f6/c07dc422405248b0ac3086a516b5889d.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "cb03159be6204323be5f2292ed150904",
+  "name": "旗山天后宮 石獅子",
+  "date": "20261022",
+  "at": [
+   22.886787457515574,
+   120.48232629030167
+  ],
+  "addr": "高雄市旗山區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/cb03159be6204323be5f2292ed150904/thumbnails/5229607324644763a93967c058409bc6/22e761937a1a4c65a21413509d076ee3.jpeg",
+  "img": "https://media.sketchfab.com/models/cb03159be6204323be5f2292ed150904/thumbnails/5229607324644763a93967c058409bc6/cba6cf81fa8d4820a5d96967e85982a2.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "6cb5fe40d9f744c3bdf46be66d90cfa7",
+  "name": "乾華十八王公廟 狗公小雕像",
+  "date": "20260726",
+  "at": [
+   25.271974096264287,
+   121.59486101825179
+  ],
+  "addr": "新北市石門區",
+  "rough": false,
+  "desc": "傳說清代中葉，有一艘帆船載著 17 人一犬出海，因不幸遭遇海難而漂流到石門的乾華，唯一生還的狗兒守屍悲鳴，引來當地民眾注意；當眾人為殉難的 17 人收埋時，這隻狗兒竟也投身殉主。",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/6cb5fe40d9f744c3bdf46be66d90cfa7/thumbnails/459b77490f744b46a66037d5d14b551e/486a4a6309e342b0b3437d3f26b4321f.jpeg",
+  "img": "https://media.sketchfab.com/models/6cb5fe40d9f744c3bdf46be66d90cfa7/thumbnails/459b77490f744b46a66037d5d14b551e/39f8ac4e3efd41d787a79f709142f9df.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "04474a31eed14b02adb58d9e82714eca",
+  "name": "大阪箕面市瀧安寺 狛犬",
+  "date": "20260704",
+  "at": [
+   34.842672860560555,
+   135.471690752228
+  ],
+  "addr": "大阪府箕面市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/04474a31eed14b02adb58d9e82714eca/thumbnails/cc5feb55a0204271ada9924ddf3ccc30/82e2747c617f4202b8346afc3bf711fd.jpeg",
+  "img": "https://media.sketchfab.com/models/04474a31eed14b02adb58d9e82714eca/thumbnails/cc5feb55a0204271ada9924ddf3ccc30/b091f6e2b471483d9280f368e49c1f4a.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "853512f097be421795d1a7ca55619316",
+  "name": "霧峰貓頭鷹教堂 貓頭鷹",
+  "date": "20260314",
+  "at": [
+   24.06141245346912,
+   120.6992475285093
+  ],
+  "addr": "台中市霧峰區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/853512f097be421795d1a7ca55619316/thumbnails/8d0e19724d5a4407856dfba6fc8fa44f/dbe75ffde8f74e2ea53fe4eafa02d4da.jpeg",
+  "img": "https://media.sketchfab.com/models/853512f097be421795d1a7ca55619316/thumbnails/8d0e19724d5a4407856dfba6fc8fa44f/a157c656a4764ac49af0da22bd894579.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "0d68cff30f79470bad1217ff7d1aa2b9",
+  "name": "霧峰林家花園 桃眼獅",
+  "date": "20260314",
+  "at": [
+   24.06319165179615,
+   120.70078122469374
+  ],
+  "addr": "台中市霧峰區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/0d68cff30f79470bad1217ff7d1aa2b9/thumbnails/3b9b12258dcb4104a306d99367be8e52/5a183a3b31e840e3ad81dd44435851b5.jpeg",
+  "img": "https://media.sketchfab.com/models/0d68cff30f79470bad1217ff7d1aa2b9/thumbnails/3b9b12258dcb4104a306d99367be8e52/b77fe84c8be247c5a8dd2798d41a46e8.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "31aca9344a2c4e7e88f000616cf871d5",
+  "name": "基隆紅淡山 狛狐",
+  "date": "20260227",
+  "at": [
+   25.119083022302185,
+   121.75164971287943
+  ],
+  "addr": "基隆市仁愛區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/31aca9344a2c4e7e88f000616cf871d5/thumbnails/c6b60804ddc54061b8b29a7c391279db/95f889e543784b3a90556971a508792d.jpeg",
+  "img": "https://media.sketchfab.com/models/31aca9344a2c4e7e88f000616cf871d5/thumbnails/c6b60804ddc54061b8b29a7c391279db/6dd4de76d3564b3bad9b114dba2c31f3.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "eb8dba0a530841e3a369394ed2f91a86",
+  "name": "京都平安神宮 白虎",
+  "date": "20260207",
+  "at": [
+   35.016201302504854,
+   135.78233335254913
+  ],
+  "addr": "京都府京都市",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/eb8dba0a530841e3a369394ed2f91a86/thumbnails/4396beb209764cc084e522c32d1d03bb/28d14b6e92db47d988e28488d5f5a6d2.jpeg",
+  "img": "https://media.sketchfab.com/models/eb8dba0a530841e3a369394ed2f91a86/thumbnails/4396beb209764cc084e522c32d1d03bb/052a8220705d46ea9d2c7555130893e9.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "c2be61c9613d49da9303dbd8b20a3e09",
+  "name": "滋賀高島市日吉神社 狛犬",
+  "date": "20250721",
+  "at": [
+   35.294826558919496,
+   136.00507218010583
+  ],
+  "addr": "滋賀县高島市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/c2be61c9613d49da9303dbd8b20a3e09/thumbnails/9e7e29b94fa844c08133070790aa27fd/e95498fa28044ff18b7d36b29de5a937.jpeg",
+  "img": "https://media.sketchfab.com/models/c2be61c9613d49da9303dbd8b20a3e09/thumbnails/9e7e29b94fa844c08133070790aa27fd/617f6194cede456f8633fe3e01bd822d.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "9f33623cecf14692b37cfe9649cff25f",
+  "name": "木柵動物園 林旺",
+  "date": "20250330",
+  "at": [
+   24.99860788888474,
+   121.5809721038445
+  ],
+  "addr": "台北市文山區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/9f33623cecf14692b37cfe9649cff25f/thumbnails/e2068c31e4274900a48da57631aee7b7/43cdb652ed974896b5d03c18d481e2de.jpeg",
+  "img": "https://media.sketchfab.com/models/9f33623cecf14692b37cfe9649cff25f/thumbnails/e2068c31e4274900a48da57631aee7b7/22bfce18938545a39e98142cb51ab29e.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "7bf7566d0b544acab3f86311d5ec6114",
   "name": "京都熊野若王子神社 狛犬",
-  "date": "20250202",
+  "date": "20250126",
   "at": [
    35.015679783276674,
    135.79631560069942
@@ -12,8 +199,42 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "狛犬",
-  "thumb": "https://media.sketchfab.com/models/7bf7566d0b544acab3f86311d5ec6114/thumbnails/92b4958c2dd3465c9f2cf3f7999e391a/9598fc30b4514006a3659c2bdc10330c.jpeg",
-  "img": "https://media.sketchfab.com/models/7bf7566d0b544acab3f86311d5ec6114/thumbnails/92b4958c2dd3465c9f2cf3f7999e391a/b5dc65a4294d486f8dd48be3015d3b93.jpeg",
+  "thumb": "https://media.sketchfab.com/models/7bf7566d0b544acab3f86311d5ec6114/thumbnails/a1307931d2fa428f8716d69b3a6a9bc2/9dc0a0f8f0e54cd5aae9341ad3261095.jpeg",
+  "img": "https://media.sketchfab.com/models/7bf7566d0b544acab3f86311d5ec6114/thumbnails/a1307931d2fa428f8716d69b3a6a9bc2/7062a9b7aa9f419988591f9f9e67df2d.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "da4db5e9d1c94c51b7a04520cb2e2d09",
+  "name": "新竹長和宮 石獅子",
+  "date": "20240729",
+  "at": [
+   24.80880381009666,
+   120.9649417968053
+  ],
+  "addr": "新竹市北區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/da4db5e9d1c94c51b7a04520cb2e2d09/thumbnails/49852537032943ce9dc133401122571d/21a4706d6bb34f64bf35b54f2addd1d3.jpeg",
+  "img": "https://media.sketchfab.com/models/da4db5e9d1c94c51b7a04520cb2e2d09/thumbnails/49852537032943ce9dc133401122571d/2790a7bbc84047bc840e12dfba61593c.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "d4bd5460dc6649c5b839870bc0e85daf",
+  "name": "鎌倉建長寺 狛犬",
+  "date": "20240708",
+  "at": [
+   35.33149282840696,
+   139.55494485418717
+  ],
+  "addr": "神奈川縣鎌倉市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/d4bd5460dc6649c5b839870bc0e85daf/thumbnails/6d689ebcfc6045ce9b0ec296d3a0ad40/75e324f50f5244abb8b4ce02c9b7c43f.jpeg",
+  "img": "https://media.sketchfab.com/models/d4bd5460dc6649c5b839870bc0e85daf/thumbnails/6d689ebcfc6045ce9b0ec296d3a0ad40/e99f3eb01a4d4901a677683ce3e1c4f7.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -51,6 +272,40 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "122fe0bbed4c474483de3b33eebec240",
+  "name": "嵐山天龍寺 飛雲觀音像",
+  "date": "20230705",
+  "at": [
+   35.01603418906754,
+   135.67381765650643
+  ],
+  "addr": "京都府京都市",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/122fe0bbed4c474483de3b33eebec240/thumbnails/95c1da6839224a6a94429b83a338d03e/6ddb704f97da47b4a7264ad6c5a58240.jpeg",
+  "img": "https://media.sketchfab.com/models/122fe0bbed4c474483de3b33eebec240/thumbnails/95c1da6839224a6a94429b83a338d03e/57be11a166f745f8a7a9cc14ccaefbb5.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "6998d5bc8f7e4b2681e6b33daba698fc",
+  "name": "宇治神社 狛犬",
+  "date": "20230704",
+  "at": [
+   34.89124955984183,
+   135.8107734255938
+  ],
+  "addr": "京都府宇治市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/6998d5bc8f7e4b2681e6b33daba698fc/thumbnails/87de7ef1620b41c8be2e9ac39ea8e0da/75846c3ff81a44599109ce7a5abf340f.jpeg",
+  "img": "https://media.sketchfab.com/models/6998d5bc8f7e4b2681e6b33daba698fc/thumbnails/87de7ef1620b41c8be2e9ac39ea8e0da/7f8c019896a240f889f7eb211ddd5409.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "b5cdc18a6e7b4f73a632f90198cb8929",
   "name": "稻荷伏見神寶神社 石獅子",
   "date": "20230704",
@@ -63,8 +318,8 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/b5cdc18a6e7b4f73a632f90198cb8929/thumbnails/f0b0896d51ef48b79d864a88878e24e0/11359feb71a84a859ac7b8341909913f.jpeg",
-  "img": "https://media.sketchfab.com/models/b5cdc18a6e7b4f73a632f90198cb8929/thumbnails/f0b0896d51ef48b79d864a88878e24e0/4e251eab519c42d2b6541b589d6a29d6.jpeg",
+  "thumb": "https://media.sketchfab.com/models/b5cdc18a6e7b4f73a632f90198cb8929/thumbnails/69fe7ee79e6d46cbadb43107c301ea3e/d8b07ab17b9c43e09ee7ecbdbaf36fc1.jpeg",
+  "img": "https://media.sketchfab.com/models/b5cdc18a6e7b4f73a632f90198cb8929/thumbnails/69fe7ee79e6d46cbadb43107c301ea3e/fa7b2d0477ec462da1ac5f730a8747cb.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -82,6 +337,23 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/c914463cbf644ca18979adf2e074c551/thumbnails/b06f3d64019a478e98d70ca2ccd08bde/f35c6e17412f4ecb9c5a705d8b3ec78f.jpeg",
   "img": "https://media.sketchfab.com/models/c914463cbf644ca18979adf2e074c551/thumbnails/b06f3d64019a478e98d70ca2ccd08bde/c93628e4a2ee43098b3a77450b409685.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "341828b9606a4aa78c7ae94e6e176885",
+  "name": "圓山自然景觀公園 雕像",
+  "date": "20230520",
+  "at": [
+   25.075290187182834,
+   121.52229812060229
+  ],
+  "addr": "台北市中山區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/341828b9606a4aa78c7ae94e6e176885/thumbnails/2b7b8e51aa9f41958c28346a20efd4d8/428e8a5d41cf42809598346a48a90cbb.jpeg",
+  "img": "https://media.sketchfab.com/models/341828b9606a4aa78c7ae94e6e176885/thumbnails/2b7b8e51aa9f41958c28346a20efd4d8/553a28ac7ab44bc98a9d4fc344f17dcf.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -131,8 +403,59 @@
   "desc": "八卦山上有12座12生肖的石頭雕像，這是其中一座",
   "kind": "其他",
   "art": "其他",
-  "thumb": "https://media.sketchfab.com/models/6d9c86e462dc4d989ab8fee558496119/thumbnails/c0dce63334a34b07a29d1ea9628d3f9c/e0f5307f67e74b5aa43b7b15ecc0f8d5.jpeg",
-  "img": "https://media.sketchfab.com/models/6d9c86e462dc4d989ab8fee558496119/thumbnails/c0dce63334a34b07a29d1ea9628d3f9c/dc7607aec2154b758a83900e805aeefd.jpeg",
+  "thumb": "https://media.sketchfab.com/models/6d9c86e462dc4d989ab8fee558496119/thumbnails/9b01be121efb462ebbcb72f89146555d/5314a0d556814a978d70fc6a4f416793.jpeg",
+  "img": "https://media.sketchfab.com/models/6d9c86e462dc4d989ab8fee558496119/thumbnails/9b01be121efb462ebbcb72f89146555d/424afe657b454610a884eb5f9f6be806.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "eeb4789b0b424b98a4dc1d4a276d44eb",
+  "name": "坪林觀音台 雕像(點雲)",
+  "date": "20221122",
+  "at": [
+   24.939627342244208,
+   121.71240851189027
+  ],
+  "addr": "新北市坪林區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/eeb4789b0b424b98a4dc1d4a276d44eb/thumbnails/677d823954564e59b61b17fed3498cc9/74fcef0de050476e9e87915a1f14cd41.jpeg",
+  "img": "https://media.sketchfab.com/models/eeb4789b0b424b98a4dc1d4a276d44eb/thumbnails/677d823954564e59b61b17fed3498cc9/47663f40c10d4223a8e85777f7429cae.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "8791364f1d4f4150a99eaf5de9cb6da6",
+  "name": "蘇澳北濱公園 大象雕像",
+  "date": "20221015",
+  "at": [
+   24.576784290304133,
+   121.86968398221177
+  ],
+  "addr": "宜蘭縣蘇澳鎮",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/8791364f1d4f4150a99eaf5de9cb6da6/thumbnails/582f4a9e525647d7897594e2f33d3e40/dd4378e2a15d4d0b8c51372fe293c697.jpeg",
+  "img": "https://media.sketchfab.com/models/8791364f1d4f4150a99eaf5de9cb6da6/thumbnails/582f4a9e525647d7897594e2f33d3e40/1598267c0da74f9e8801caab579bdaad.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "83686926824543879512c1501118fdba",
+  "name": "汐止中正路福興宮 石獅子(點雲)",
+  "date": "20220531",
+  "at": [
+   25.06913782938675,
+   121.65822969002723
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "已經永久歇業？",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/83686926824543879512c1501118fdba/thumbnails/dcbfc5d6df76454592511fb2d96fbedb/14320a46f925448e8943234670441807.jpeg",
+  "img": "https://media.sketchfab.com/models/83686926824543879512c1501118fdba/thumbnails/dcbfc5d6df76454592511fb2d96fbedb/80bfd27bcf744271baa79af710578815.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -148,13 +471,13 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/b8ca2416cc624097a692768fb5d86dee/thumbnails/0ee667e08ab04019ae621046dbcedfd7/76989e3f7f864b47ad0b6d3379fdcd3a.jpeg",
-  "img": "https://media.sketchfab.com/models/b8ca2416cc624097a692768fb5d86dee/thumbnails/0ee667e08ab04019ae621046dbcedfd7/bcd4f31eae19414ab4105746b38e40a1.jpeg",
+  "thumb": "https://media.sketchfab.com/models/b8ca2416cc624097a692768fb5d86dee/thumbnails/5c7c06a0ff69402d8b713bb491fac1f4/efde989165194b87899745346a4c1920.jpeg",
+  "img": "https://media.sketchfab.com/models/b8ca2416cc624097a692768fb5d86dee/thumbnails/5c7c06a0ff69402d8b713bb491fac1f4/1d7eb38d53a84580ab7b479c731fadba.jpeg",
   "mod": "2026-12-24"
  },
  {
   "uid": "03254d44cabc4eb0b06d5bf3f47a8756",
-  "name": "圓山自然景觀樂園 旋轉木馬",
+  "name": "圓山自然景觀樂園 旋轉木馬(點雲)",
   "date": "20211107",
   "at": [
    25.075183370244012,
@@ -167,6 +490,23 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/03254d44cabc4eb0b06d5bf3f47a8756/thumbnails/0eaef81624f8493a93d80192a579a8ef/41e966c080c4419581785704d6f3c521.jpeg",
   "img": "https://media.sketchfab.com/models/03254d44cabc4eb0b06d5bf3f47a8756/thumbnails/0eaef81624f8493a93d80192a579a8ef/88ba035980c34526ad7df6ca329699d8.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "a84400512919436bac6be790df7e822c",
+  "name": "汐止拱北殿 石獅子(點雲)",
+  "date": "20211104",
+  "at": [
+   25.094658778684916,
+   121.64209651316978
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/a84400512919436bac6be790df7e822c/thumbnails/48461628b8274cd7bd0bc800fe661372/066452847350497b8270861c2f69a8e5.jpeg",
+  "img": "https://media.sketchfab.com/models/a84400512919436bac6be790df7e822c/thumbnails/48461628b8274cd7bd0bc800fe661372/c3e80e94168e4147aae76ab3d9154e70.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -204,6 +544,40 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "016f5b7f96604502bc691a716116fda3",
+  "name": "汐止光明禪寺 雕像",
+  "date": "20210710",
+  "at": [
+   25.032353209893525,
+   121.66588981351595
+  ],
+  "addr": "新北市石碇區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/e1c4203246c9428081e54229ffc5e31d/27ddd68264b44b27a7a6eb88caa74429.jpeg",
+  "img": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/e1c4203246c9428081e54229ffc5e31d/8925cc5f71414a12bf8b18a8f1475381.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "d0652fd28c0440abab5cc115d157ae15",
+  "name": "宜蘭蘭陽博物館 蘭博郵政",
+  "date": "20201002",
+  "at": [
+   24.86881769454738,
+   121.8327434083787
+  ],
+  "addr": "宜蘭縣頭城鎮",
+  "rough": false,
+  "desc": "蘭陽博物館-宜蘭貝類特展 / 蘭博郵政郵筒",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/d0652fd28c0440abab5cc115d157ae15/thumbnails/f01fa267b83d49d1a642e33ef511a923/d1d0a767055c4f45ab075953db6b597b.jpeg",
+  "img": "https://media.sketchfab.com/models/d0652fd28c0440abab5cc115d157ae15/thumbnails/f01fa267b83d49d1a642e33ef511a923/8df9b7a9f0404a558361f4cb850bb1b7.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "96c543d06ea547f98a7bd57ad5174a50",
   "name": "汐止拱北殿 石獅子",
   "date": "20200930",
@@ -216,8 +590,25 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/96c543d06ea547f98a7bd57ad5174a50/thumbnails/6acb06d48e4440699cd37f2aaa118daa/e234d8523c3a40ab9de54dc51e5c6a92.jpeg",
-  "img": "https://media.sketchfab.com/models/96c543d06ea547f98a7bd57ad5174a50/thumbnails/6acb06d48e4440699cd37f2aaa118daa/1868a283951748459ab3110e057b6b26.jpeg",
+  "thumb": "https://media.sketchfab.com/models/96c543d06ea547f98a7bd57ad5174a50/thumbnails/e061559f9b0740eda489d774b350ad8b/82662038623d4f51918285c27000d1c0.jpeg",
+  "img": "https://media.sketchfab.com/models/96c543d06ea547f98a7bd57ad5174a50/thumbnails/e061559f9b0740eda489d774b350ad8b/f2b58e13cb184260b2dafc936cdbde1f.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "b3a02dbce85049b8a3ffcb6cc843bfee",
+  "name": "汐止濟德宮 石獅子",
+  "date": "20200930",
+  "at": [
+   25.068650294453615,
+   121.65764517416648
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/b3a02dbce85049b8a3ffcb6cc843bfee/thumbnails/5f918e74c54a4b3c9d49fc0abb81324f/028648c598794a0bb9f69799ce7af0f5.jpeg",
+  "img": "https://media.sketchfab.com/models/b3a02dbce85049b8a3ffcb6cc843bfee/thumbnails/5f918e74c54a4b3c9d49fc0abb81324f/992cce38c41446ecb9fc6274dd627381.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -238,6 +629,57 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "113fee0dc2c24540a2e79c0385f3819e",
+  "name": "汐止忠順廟 狛犬",
+  "date": "20200930",
+  "at": [
+   25.06852035296528,
+   121.65896951740598
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/113fee0dc2c24540a2e79c0385f3819e/thumbnails/0822f3ef952d4d8db0985ea92fd43e4f/26dcc9d024e74f7abf69bb28ba338b9b.jpeg",
+  "img": "https://media.sketchfab.com/models/113fee0dc2c24540a2e79c0385f3819e/thumbnails/0822f3ef952d4d8db0985ea92fd43e4f/5868d985d19342a893526c5377b73805.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "6cdbfca10ffb45da954567c194e01c04",
+  "name": "高雄橋頭糖廠 狛犬",
+  "date": "20200929",
+  "at": [
+   22.754148534482777,
+   120.31475120843079
+  ],
+  "addr": "高雄市橋頭區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/6cdbfca10ffb45da954567c194e01c04/thumbnails/e5874955ba8a4a3d8da998bfbd4dae56/07a4be3dc58840b5bc2c048b46dd5ef4.jpeg",
+  "img": "https://media.sketchfab.com/models/6cdbfca10ffb45da954567c194e01c04/thumbnails/e5874955ba8a4a3d8da998bfbd4dae56/27263d8f7afb4a908b2d103bf726bf42.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "25eb2a870df6462ab0dd58a4014381e0",
+  "name": "六福村 雕像",
+  "date": "20200813",
+  "at": [
+   24.825515803568226,
+   121.18066837916109
+  ],
+  "addr": "新竹縣關西鎮",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/27098c1c223f48bfa4fcfff1a34422ff/74fcb19eea6845c18fe31cd54eb99c00.jpeg",
+  "img": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/27098c1c223f48bfa4fcfff1a34422ff/a4e000873c89448689053d94f9b3cc83.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "932c9d2a0800410aaad6390976571945",
   "name": "汐止忠義殿 石獅子",
   "date": "20190125",
@@ -250,8 +692,8 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/ac027a278f3b47c78ccebb5212e9ca1c/8949ea4e8a154f66a3dec2cd58891456.jpeg",
-  "img": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/ac027a278f3b47c78ccebb5212e9ca1c/49a8bb1bfdc3406b895aea26fec1d805.jpeg",
+  "thumb": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/dc526b1004d4409f82cabc9a11a932e4/1f0819ca5cdd4d3db39f966ba6fd9b2f.jpeg",
+  "img": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/dc526b1004d4409f82cabc9a11a932e4/1e89e89fb38b410b9039454162ebf334.jpeg",
   "mod": "2026-12-24"
  }
 ]
