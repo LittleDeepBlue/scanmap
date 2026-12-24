@@ -37,28 +37,34 @@
   "uid": "387942513cea44e080411c6c197f843b",
   "name": "汐止忠順廟 石燈籠(點雲)",
   "date": "20211103",
-  "at": null,
+  "at": [
+   25.06856,
+   121.65901
+  ],
   "addr": "221新北市汐止區義民里公園路10號",
   "rough": false,
   "desc": "",
   "kind": "其他",
   "art": "其他",
-  "thumb": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/163b0c92167e4856b444c3598b43efae/c8216c9ab67e4d36828766f54134777e.jpeg",
-  "img": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/163b0c92167e4856b444c3598b43efae/dbc88a3894f94620858c863f1596ad0d.jpeg",
+  "thumb": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/2210d375886243fda4ae0f13d044c01a/c592935bfe1d48a4941a430af15ec225.jpeg",
+  "img": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/2210d375886243fda4ae0f13d044c01a/714ed5605c724027bd635171a14e3425.jpeg",
   "mod": "2026-12-24"
  },
  {
   "uid": "83008bcb993e4e289e653bac31b78d6e",
   "name": "汐止五谷金聖殿 石獅子",
   "date": "20200930",
-  "at": null,
+  "at": [
+   25.05403,
+   121.66383
+  ],
   "addr": "221新北市汐止區秀山里勤進路418號",
   "rough": false,
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/2ef6a9f98bac4db6b748a57610acf39b/dfd0b59a871544598ba5adfca694812a.jpeg",
-  "img": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/2ef6a9f98bac4db6b748a57610acf39b/6d817252a6b440df825daf71b45461d4.jpeg",
+  "thumb": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/77adfebc71f64515958a36079797ad37/c95b9c69d069464c8f3f7f3cc3a4763f.jpeg",
+  "img": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/77adfebc71f64515958a36079797ad37/cc536090c473463b8a8e1ec628618da4.jpeg",
   "mod": "2026-12-24"
  }
 ]
