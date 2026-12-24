@@ -493,23 +493,6 @@
   "mod": "2026-12-24"
  },
  {
-  "uid": "a84400512919436bac6be790df7e822c",
-  "name": "汐止拱北殿 石獅子(點雲)",
-  "date": "20211104",
-  "at": [
-   25.094658778684916,
-   121.64209651316978
-  ],
-  "addr": "新北市汐止區",
-  "rough": false,
-  "desc": "",
-  "kind": "石獅子&狛犬",
-  "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/a84400512919436bac6be790df7e822c/thumbnails/48461628b8274cd7bd0bc800fe661372/066452847350497b8270861c2f69a8e5.jpeg",
-  "img": "https://media.sketchfab.com/models/a84400512919436bac6be790df7e822c/thumbnails/48461628b8274cd7bd0bc800fe661372/c3e80e94168e4147aae76ab3d9154e70.jpeg",
-  "mod": "2026-12-24"
- },
- {
   "uid": "387942513cea44e080411c6c197f843b",
   "name": "汐止忠順廟 石燈籠(點雲)",
   "date": "20211103",
@@ -556,8 +539,8 @@
   "desc": "",
   "kind": "其他",
   "art": "其他",
-  "thumb": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/e1c4203246c9428081e54229ffc5e31d/27ddd68264b44b27a7a6eb88caa74429.jpeg",
-  "img": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/e1c4203246c9428081e54229ffc5e31d/8925cc5f71414a12bf8b18a8f1475381.jpeg",
+  "thumb": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/6687cba9926c4bb9829468fed9b6476b/e53ebc5ffe5a465db85c06395031d8b6.jpeg",
+  "img": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/6687cba9926c4bb9829468fed9b6476b/9d423a3dd74547f1aecf6573d54e610a.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -575,6 +558,23 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/d0652fd28c0440abab5cc115d157ae15/thumbnails/f01fa267b83d49d1a642e33ef511a923/d1d0a767055c4f45ab075953db6b597b.jpeg",
   "img": "https://media.sketchfab.com/models/d0652fd28c0440abab5cc115d157ae15/thumbnails/f01fa267b83d49d1a642e33ef511a923/8df9b7a9f0404a558361f4cb850bb1b7.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "a84400512919436bac6be790df7e822c",
+  "name": "汐止拱北殿 石獅子(點雲)",
+  "date": "20200930",
+  "at": [
+   25.094658778684916,
+   121.64209651316978
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/a84400512919436bac6be790df7e822c/thumbnails/48461628b8274cd7bd0bc800fe661372/066452847350497b8270861c2f69a8e5.jpeg",
+  "img": "https://media.sketchfab.com/models/a84400512919436bac6be790df7e822c/thumbnails/48461628b8274cd7bd0bc800fe661372/c3e80e94168e4147aae76ab3d9154e70.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -658,8 +658,8 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "狛犬",
-  "thumb": "https://media.sketchfab.com/models/6cdbfca10ffb45da954567c194e01c04/thumbnails/e5874955ba8a4a3d8da998bfbd4dae56/07a4be3dc58840b5bc2c048b46dd5ef4.jpeg",
-  "img": "https://media.sketchfab.com/models/6cdbfca10ffb45da954567c194e01c04/thumbnails/e5874955ba8a4a3d8da998bfbd4dae56/27263d8f7afb4a908b2d103bf726bf42.jpeg",
+  "thumb": "https://media.sketchfab.com/models/6cdbfca10ffb45da954567c194e01c04/thumbnails/320da8ff0e824a3ea336f75993191fd1/d131b04d46984f11a59dca2ab1d5765a.jpeg",
+  "img": "https://media.sketchfab.com/models/6cdbfca10ffb45da954567c194e01c04/thumbnails/320da8ff0e824a3ea336f75993191fd1/dd70d4d0f9de4eddbc37fe38e41f67cc.jpeg",
   "mod": "2026-12-24"
  },
  {
@@ -675,8 +675,8 @@
   "desc": "",
   "kind": "其他",
   "art": "其他",
-  "thumb": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/27098c1c223f48bfa4fcfff1a34422ff/74fcb19eea6845c18fe31cd54eb99c00.jpeg",
-  "img": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/27098c1c223f48bfa4fcfff1a34422ff/a4e000873c89448689053d94f9b3cc83.jpeg",
+  "thumb": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/cb64fe48f4c24de6be837ec5594b7ffb/d439905dc0ca4fc59a9569673cf767dd.jpeg",
+  "img": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/cb64fe48f4c24de6be837ec5594b7ffb/948eb324d6bd4996a1e0ab129c6ed16e.jpeg",
   "mod": "2026-12-24"
  },
  {
