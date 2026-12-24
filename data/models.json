@@ -1,5 +1,56 @@
 [
  {
+  "uid": "7bf7566d0b544acab3f86311d5ec6114",
+  "name": "京都熊野若王子神社 狛犬",
+  "date": "20250202",
+  "at": [
+   35.01586940795934,
+   135.796265068076
+  ],
+  "addr": "京都府京都市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/7bf7566d0b544acab3f86311d5ec6114/thumbnails/92b4958c2dd3465c9f2cf3f7999e391a/9598fc30b4514006a3659c2bdc10330c.jpeg",
+  "img": "https://media.sketchfab.com/models/7bf7566d0b544acab3f86311d5ec6114/thumbnails/92b4958c2dd3465c9f2cf3f7999e391a/b5dc65a4294d486f8dd48be3015d3b93.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "618b67123a414171b3e3822c3c1ca9bb",
+  "name": "木柵指南宮 雕像",
+  "date": "20240310",
+  "at": [
+   24.97999884503988,
+   121.58662640547365
+  ],
+  "addr": "台北市文山區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/618b67123a414171b3e3822c3c1ca9bb/thumbnails/5f6607734cdd4065b8d3b1d93e284bdd/cd6a8b87272a44518d1547637abd7401.jpeg",
+  "img": "https://media.sketchfab.com/models/618b67123a414171b3e3822c3c1ca9bb/thumbnails/5f6607734cdd4065b8d3b1d93e284bdd/6b64fb687e224bac865ca6c70c6ebb45.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "c914463cbf644ca18979adf2e074c551",
+  "name": "北投溫泉博物館 湯守觀音",
+  "date": "20230625",
+  "at": [
+   25.13661163290557,
+   121.50714148159632
+  ],
+  "addr": "台北市",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/c914463cbf644ca18979adf2e074c551/thumbnails/b06f3d64019a478e98d70ca2ccd08bde/f35c6e17412f4ecb9c5a705d8b3ec78f.jpeg",
+  "img": "https://media.sketchfab.com/models/c914463cbf644ca18979adf2e074c551/thumbnails/b06f3d64019a478e98d70ca2ccd08bde/c93628e4a2ee43098b3a77450b409685.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "6d9c86e462dc4d989ab8fee558496119",
   "name": "彰化八卦山 豬亥",
   "date": "20230205",
@@ -17,12 +68,29 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "b8ca2416cc624097a692768fb5d86dee",
+  "name": "六堵河濱運動步道 石獅子",
+  "date": "20220305",
+  "at": [
+   25.09188,
+   121.698321
+  ],
+  "addr": "基隆市七堵區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/b8ca2416cc624097a692768fb5d86dee/thumbnails/0ee667e08ab04019ae621046dbcedfd7/76989e3f7f864b47ad0b6d3379fdcd3a.jpeg",
+  "img": "https://media.sketchfab.com/models/b8ca2416cc624097a692768fb5d86dee/thumbnails/0ee667e08ab04019ae621046dbcedfd7/bcd4f31eae19414ab4105746b38e40a1.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
   "uid": "03254d44cabc4eb0b06d5bf3f47a8756",
   "name": "圓山自然景觀樂園 旋轉木馬",
   "date": "20211107",
   "at": [
-   25.075279,
-   121.522668
+   25.075183370244012,
+   121.52233028153331
   ],
   "addr": "台北市中山區",
   "rough": false,
@@ -38,10 +106,10 @@
   "name": "汐止忠順廟 石燈籠(點雲)",
   "date": "20211103",
   "at": [
-   25.06856,
-   121.65901
+   25.06867551534315,
+   121.658971352471
   ],
-  "addr": "221新北市汐止區義民里公園路10號",
+  "addr": "新北市汐止區",
   "rough": false,
   "desc": "",
   "kind": "其他",
@@ -55,10 +123,10 @@
   "name": "汐止五谷金聖殿 石獅子",
   "date": "20200930",
   "at": [
-   25.05403,
-   121.66383
+   25.054135719368972,
+   121.66370843419632
   ],
-  "addr": "221新北市汐止區秀山里勤進路418號",
+  "addr": "新北市汐止區",
   "rough": false,
   "desc": "",
   "kind": "石獅子&狛犬",
