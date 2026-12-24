@@ -4,8 +4,8 @@
   "name": "京都熊野若王子神社 狛犬",
   "date": "20250202",
   "at": [
-   35.01586940795934,
-   135.796265068076
+   35.015679783276674,
+   135.79631560069942
   ],
   "addr": "京都府京都市",
   "rough": false,
@@ -116,6 +116,23 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/30250b1aaefd43968229d6b0e2dd9271/65ef4e169dec41e6b95cf468326083d2.jpeg",
   "img": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/30250b1aaefd43968229d6b0e2dd9271/bbbadcc6aa744edfbe986553539e5b81.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "5e586b04393845bebc9cc194ae8afa01",
+  "name": "嶺頭喦土地公廟 石獅子",
+  "date": "20210827",
+  "at": [
+   25.16731227153238,
+   121.57490497077684
+  ],
+  "addr": "台北市士林區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/a82b5504732943bfb1cee51933cd5720/378f852b7bbb49c386175fe273652cf4.jpeg",
+  "img": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/a82b5504732943bfb1cee51933cd5720/fa9069454b364ca2818d3ed5826f9548.jpeg",
   "mod": "2026-12-24"
  },
  {
