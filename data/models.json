@@ -32,5 +32,33 @@
   "thumb": "https://media.sketchfab.com/models/03254d44cabc4eb0b06d5bf3f47a8756/thumbnails/0eaef81624f8493a93d80192a579a8ef/41e966c080c4419581785704d6f3c521.jpeg",
   "img": "https://media.sketchfab.com/models/03254d44cabc4eb0b06d5bf3f47a8756/thumbnails/0eaef81624f8493a93d80192a579a8ef/88ba035980c34526ad7df6ca329699d8.jpeg",
   "mod": "2026-12-24"
+ },
+ {
+  "uid": "387942513cea44e080411c6c197f843b",
+  "name": "汐止忠順廟 石燈籠(點雲)",
+  "date": "20211103",
+  "at": null,
+  "addr": "221新北市汐止區義民里公園路10號",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/163b0c92167e4856b444c3598b43efae/c8216c9ab67e4d36828766f54134777e.jpeg",
+  "img": "https://media.sketchfab.com/models/387942513cea44e080411c6c197f843b/thumbnails/163b0c92167e4856b444c3598b43efae/dbc88a3894f94620858c863f1596ad0d.jpeg",
+  "mod": "2026-12-24"
+ },
+ {
+  "uid": "83008bcb993e4e289e653bac31b78d6e",
+  "name": "汐止五谷金聖殿 石獅子",
+  "date": "20200930",
+  "at": null,
+  "addr": "221新北市汐止區秀山里勤進路418號",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/2ef6a9f98bac4db6b748a57610acf39b/dfd0b59a871544598ba5adfca694812a.jpeg",
+  "img": "https://media.sketchfab.com/models/83008bcb993e4e289e653bac31b78d6e/thumbnails/2ef6a9f98bac4db6b748a57610acf39b/6d817252a6b440df825daf71b45461d4.jpeg",
+  "mod": "2026-12-24"
  }
 ]
