@@ -220,7 +220,7 @@ ${P('M34 222H196L206 234H28Z',LT)}${P('M28 234H206V244H28Z',MD)}${P('M38 244H196
 /* ---------- 地圖 ---------- */
 const home=[[21.8,119],[37.2,141]];
 let pinSpots=[];
-const map=L.map('map',{zoomSnap:.25,maxZoom:18,center:[30,130],zoom:5,maxBounds:[[14,92],[51,160]],zoomControl:false,fadeAnimation:!calm,zoomAnimation:!calm});
+const map=L.map('map',{zoomSnap:.25,maxZoom:18,zoomControl:false,fadeAnimation:!calm,zoomAnimation:!calm});
 map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Natural Earth');
 const side=()=>innerWidth>760?344:0,fit=(b,o)=>map.fitBounds(b,{paddingTopLeft:[side(),0],animate:!calm,...o});
 const taiwan=[[21.9,119.9],[25.4,122.1]];
@@ -232,6 +232,7 @@ L.control.zoom({position:innerWidth>760?'bottomleft':'bottomright',zoomInTitle:'
 const area=L.latLngBounds([[14,92],[51,160]]);
 const fitMin=()=>map.setMinZoom(map.getBoundsZoom(area,true));fitMin();map.on('resize',fitMin);
 fit(taiwan,{animate:false});   // 開啟網站時的預設範圍；想改回全圖就把 taiwan 換成 home
+map.setMaxBounds([[14,92],[51,160]]);   // 可拖曳的範圍；要放在上一行之後，否則寬螢幕開啟時會蓋掉預設範圍
 // 經緯線
 map.createPane('grid').style.zIndex=250;
 const tag=(at,html,anchor)=>L.marker(at,{zIndexOffset:-2000,interactive:false,keyboard:false,icon:L.divIcon({className:'deg',html,iconSize:null,iconAnchor:anchor})});
