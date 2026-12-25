@@ -68,6 +68,23 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "5552f56cec6144be85da5f5870972eb8",
+  "name": "阪急電鐵箕面站 瀧之道讓君",
+  "date": "20260704",
+  "at": [
+   34.83542330744005,
+   135.46874990490335
+  ],
+  "addr": "大阪府箕面市",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/5552f56cec6144be85da5f5870972eb8/thumbnails/048638d9318341cfb43922257ef401c3/d5a9341b438f4e41a8175674406a426e.jpeg",
+  "img": "https://media.sketchfab.com/models/5552f56cec6144be85da5f5870972eb8/thumbnails/048638d9318341cfb43922257ef401c3/9978b80edc954f16a95297cca0f12de0.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "04474a31eed14b02adb58d9e82714eca",
   "name": "大阪箕面市瀧安寺 狛犬",
   "date": "20260704",
