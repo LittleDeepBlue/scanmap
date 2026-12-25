@@ -105,6 +105,9 @@ main{position:absolute;inset:0;overflow:hidden}
 #map{position:absolute;inset:0;background:var(--sea);font:inherit;z-index:0}
 .cast{fill:var(--cast)}.block{fill:var(--home);stroke:var(--coast)}.near{fill:var(--other)}.grid{stroke:var(--grid);fill:none}
 .pin{display:grid;place-items:center}
+/* 滑鼠移到圖釘上的說明框 */
+#tip{position:fixed;z-index:1100;width:max-content;max-width:260px;padding:8px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:var(--round);box-shadow:var(--lift);font-size:15px;line-height:1.5;pointer-events:none}
+#tip span{display:block;font-size:13px;color:var(--soft)}
 .pin i{display:block;width:20px;height:20px;background:var(--blue);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--navy)}
 .pin.misc i{border-radius:1px;transform:rotate(45deg);width:18px;height:18px}
 .pin.many i{width:32px;height:32px;color:#fff;font:16px/28px var(--font);text-align:center}
@@ -342,14 +345,33 @@ function drawList(){
   $('count').textContent=`共 ${r.length} 件`;
   $('list').innerHTML=r.map(s=>`<li><button data-id="${esc(s.id)}" aria-current="${s===cur}"><span class="pic">${pic(s)}</span><span><b>${esc(s.name)}</b><small>${esc(s.addr||s.kind)}${s.at?'':'（找不到位置）'}</small></span></button></li>`).join('')||`<li class="none">${all.length?'這裡沒有符合的雕像，換個關鍵字或移動地圖看看。':'目前還沒有掃描資料。'}</li>`;
 }
+/* 圖釘說明框：只在有滑鼠的裝置出現，不用等待 */
+const tip=Object.assign(document.createElement('div'),{id:'tip',hidden:true});document.body.append(tip);
+const hover=matchMedia('(hover:hover)'),hideTip=()=>{tip.hidden=true};
+function showTip(pin,items){
+  if(!hover.matches)return;
+  const s=items[0],date=s.date.replace(/(....)(..)(..)/,'$1.$2.$3');
+  tip.innerHTML=items.length===1?`${esc(s.name)}<span>${esc([s.addr,date].filter(Boolean).join('，'))}</span>`
+    :`這附近有 ${items.length} 件<span>${items.slice(0,5).map(i=>esc(i.name)).join('<br>')}${items.length>5?`<br>還有 ${items.length-5} 件`:''}</span>`;
+  tip.hidden=false;
+  // 放在圖釘上方；左右不超出列表和預覽視窗之間，上方放不下就改到下方
+  const r=pin.getBoundingClientRect(),m=map.getContainer().getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  const min=m.left+side()+6,max=($('card').hidden?m.right:$('card').getBoundingClientRect().left)-w-6;
+  tip.style.left=Math.max(min,Math.min(r.left+r.width/2-w/2,max))+'px';
+  tip.style.top=(r.top-h>=m.top+6?r.top-h:r.bottom)+'px';
+}
+map.on('movestart zoomstart',hideTip);addEventListener('scroll',hideTip,{passive:true});
 function drawPins(){
-  pins.clearLayers();pinSpots=[];const groups=[];
+  hideTip();pins.clearLayers();pinSpots=[];const groups=[];
   for(const s of hits())if(s.at){const p=map.project(s.at),g=groups.find(g=>g.p.distanceTo(p)<30);g?g.items.push(s):groups.push({p,items:[s]})}
   for(const {items,p} of groups){
     pinSpots.push([p.x-17,p.y-17,p.x+17,p.y+17]);
     const one=items.length===1,s=items[0],on=items.includes(cur);
-    const m=L.marker(s.at,{title:one?s.name:`${items.length} 件`,alt:one?s.name:`這附近有 ${items.length} 件`,icon:L.divIcon({className:'pin'+(one?s.kind==='其他'?' misc':'':' many')+(on?' on':''),html:`<i>${one?'':items.length}</i>`,iconSize:[44,44]})}).addTo(pins);
+    const m=L.marker(s.at,{icon:L.divIcon({className:'pin'+(one?s.kind==='其他'?' misc':'':' many')+(on?' on':''),html:`<i>${one?'':items.length}</i>`,iconSize:[44,44]})}).addTo(pins);
+    const el=m.getElement();el.setAttribute('aria-label',one?s.name:`這附近有 ${items.length} 件`);
+    el.onmouseenter=()=>showTip(el,items);el.onfocus=()=>{if(el.matches(':focus-visible'))showTip(el,items)};el.onmouseleave=el.onblur=hideTip;
     m.on('click',()=>{
+      hideTip();
       if(one)return open(s);
       const b=L.latLngBounds(items.map(i=>i.at));
       if(map.getZoom()<17&&!b.getNorthEast().equals(b.getSouthWest()))return fit(b,{paddingTopLeft:[side()+70,70],paddingBottomRight:[70,70],maxZoom:17});
