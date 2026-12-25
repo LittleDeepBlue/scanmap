@@ -272,6 +272,40 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "e128416c2e3d4ceab6a164149f13db49",
+  "name": "芝山巖惠濟宮 石獅子",
+  "date": "20230916",
+  "at": [
+   25.103119386723627,
+   121.53076495035637
+  ],
+  "addr": "台北市士林區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/e128416c2e3d4ceab6a164149f13db49/thumbnails/914ce675cf2042b79ad00cef50a74933/ed6cb070bee840b1930f18c8bebd21f2.jpeg",
+  "img": "https://media.sketchfab.com/models/e128416c2e3d4ceab6a164149f13db49/thumbnails/914ce675cf2042b79ad00cef50a74933/9c1fec11ce2b4facbc6ebe450704bfc4.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
+  "uid": "2b2109839b4e427588da0fe0cd769cf5",
+  "name": "大阪豐國神社 狛犬",
+  "date": "20230706",
+  "at": [
+   34.68433324439385,
+   135.52685696820652
+  ],
+  "addr": "大阪府大阪市",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/2b2109839b4e427588da0fe0cd769cf5/thumbnails/12f94ec9f9ea4e3b9c822cb165044145/d25fb60b25a8435d9909fa50aa0df7b1.jpeg",
+  "img": "https://media.sketchfab.com/models/2b2109839b4e427588da0fe0cd769cf5/thumbnails/12f94ec9f9ea4e3b9c822cb165044145/52527752bed9429aa8d63dac99973b8e.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "122fe0bbed4c474483de3b33eebec240",
   "name": "嵐山天龍寺 飛雲觀音像",
   "date": "20230705",
@@ -440,6 +474,23 @@
   "thumb": "https://media.sketchfab.com/models/5720bc2884734bf594f19d8bd13a8a46/thumbnails/5ff72f199c18458ca67da9961a3390b9/f8412d4d3571475d82ff75a97e028545.jpeg",
   "img": "https://media.sketchfab.com/models/5720bc2884734bf594f19d8bd13a8a46/thumbnails/5ff72f199c18458ca67da9961a3390b9/22fbf24447664c408983e1ab4d28b3fb.jpeg",
   "mod": "2026-12-24"
+ },
+ {
+  "uid": "c7b2ccf9efec42c28c1af082954f9821",
+  "name": "台南赤崁樓 石獅子",
+  "date": "20230206",
+  "at": [
+   22.99759749024341,
+   120.20264644726124
+  ],
+  "addr": "台南市中西區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/c7b2ccf9efec42c28c1af082954f9821/thumbnails/0163cf0b46634bb99fe326b5d304dbc6/4433cff5c3f54f2288238a107bdbb320.jpeg",
+  "img": "https://media.sketchfab.com/models/c7b2ccf9efec42c28c1af082954f9821/thumbnails/0163cf0b46634bb99fe326b5d304dbc6/ec780ca15bbb4f5883003678ccdb6daf.jpeg",
+  "mod": "2026-12-25"
  },
  {
   "uid": "6d9c86e462dc4d989ab8fee558496119",
