@@ -629,6 +629,23 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "bde79ec199ae49d9abd8c8eb24770578",
+  "name": "汐止拱北殿 善思尊者",
+  "date": "20210921",
+  "at": [
+   25.094743251076775,
+   121.64212278312185
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/bde79ec199ae49d9abd8c8eb24770578/thumbnails/2034dabd02b14254895aa9cb3b457645/5f24105d011646a7ba25ddf99b46e49c.jpeg",
+  "img": "https://media.sketchfab.com/models/bde79ec199ae49d9abd8c8eb24770578/thumbnails/2034dabd02b14254895aa9cb3b457645/05fa0a0e567d487c8380a6db19d559c2.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "5e586b04393845bebc9cc194ae8afa01",
   "name": "嶺頭喦土地公廟 石獅子",
   "date": "20210827",
@@ -641,8 +658,8 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/627d635c0e9c47a9883ecba83ee13656/3ccba6ad3d144c9d99b7498a33693b2f.jpeg",
-  "img": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/627d635c0e9c47a9883ecba83ee13656/17dafe3c647f4dc3bcf65bb2fc36dfb9.jpeg",
+  "thumb": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/7a452f72c3594945a5e15f48c554a68a/572803817143494f9f61f80895810727.jpeg",
+  "img": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/7a452f72c3594945a5e15f48c554a68a/acfc867f3ea94b92bbaabfbabc12e122.jpeg",
   "mod": "2026-12-25"
  },
  {
@@ -714,6 +731,23 @@
   "mod": "2026-12-25"
  },
  {
+  "uid": "37de291d078a4e83a5bbcc91cfcd4aaf",
+  "name": "汐止拱北殿 羅漢雕像",
+  "date": "20201005",
+  "at": [
+   25.094788729319216,
+   121.64203727615285
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/37de291d078a4e83a5bbcc91cfcd4aaf/thumbnails/6ae23c2c588e43d48e7a6b424276d7c7/cc850ad527b94e94b2fe6f83e6af0987.jpeg",
+  "img": "https://media.sketchfab.com/models/37de291d078a4e83a5bbcc91cfcd4aaf/thumbnails/6ae23c2c588e43d48e7a6b424276d7c7/babc1de0348e4c7583c61a89d7dacda2.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "d0652fd28c0440abab5cc115d157ae15",
   "name": "宜蘭蘭陽博物館 蘭博郵政",
   "date": "20201002",
@@ -729,6 +763,40 @@
   "thumb": "https://media.sketchfab.com/models/d0652fd28c0440abab5cc115d157ae15/thumbnails/f01fa267b83d49d1a642e33ef511a923/d1d0a767055c4f45ab075953db6b597b.jpeg",
   "img": "https://media.sketchfab.com/models/d0652fd28c0440abab5cc115d157ae15/thumbnails/f01fa267b83d49d1a642e33ef511a923/8df9b7a9f0404a558361f4cb850bb1b7.jpeg",
   "mod": "2026-12-24"
+ },
+ {
+  "uid": "c6d08e9282034784b198b96b19e6dddf",
+  "name": "汐止天秀宮 大象",
+  "date": "20200930",
+  "at": [
+   25.052073,
+   121.663755
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "大象胸口前有另一尊小佛像。",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/c6d08e9282034784b198b96b19e6dddf/thumbnails/9d7871c0048847b8809ec26d0522caf4/d79c4b373b3546a1a3e56e27b46303f4.jpeg",
+  "img": "https://media.sketchfab.com/models/c6d08e9282034784b198b96b19e6dddf/thumbnails/9d7871c0048847b8809ec26d0522caf4/77242c586bef4e2ea543ff955adc3520.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
+  "uid": "f8c715bf0aa6456db8d0278a6664cd78",
+  "name": "下寮福安宮 石獅子",
+  "date": "20200930",
+  "at": [
+   25.06540585587499,
+   121.65033023162893
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "石獅子",
+  "thumb": "https://media.sketchfab.com/models/f8c715bf0aa6456db8d0278a6664cd78/thumbnails/6f8ce20afded4b5ba6c5489ed55120cb/5268cd95c964478eb4ba977e17530fdf.jpeg",
+  "img": "https://media.sketchfab.com/models/f8c715bf0aa6456db8d0278a6664cd78/thumbnails/6f8ce20afded4b5ba6c5489ed55120cb/3fe998d9a8c743848a1941719de4a234.jpeg",
+  "mod": "2026-12-25"
  },
  {
   "uid": "a84400512919436bac6be790df7e822c",
@@ -879,8 +947,8 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/e8fa8e9e409e4f9291421a01293f03d5/a03c5b43d1b8420e9c3a36399b98ad4c.jpeg",
-  "img": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/e8fa8e9e409e4f9291421a01293f03d5/8b7be38e484c4a15aa382c111250eef3.jpeg",
+  "thumb": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/2514e06488254c899c96c7b1c31f1567/ae1a10e1c6d7436a8c29b1c9eb122d96.jpeg",
+  "img": "https://media.sketchfab.com/models/932c9d2a0800410aaad6390976571945/thumbnails/2514e06488254c899c96c7b1c31f1567/9a695a5e9ecd4217b712caf43673851b.jpeg",
   "mod": "2026-12-25"
  }
 ]
