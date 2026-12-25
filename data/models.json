@@ -493,6 +493,23 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "740bedb6dd2c4ffd836baf57a852e0c8",
+  "name": "羅東神社 狛犬",
+  "date": "20221002",
+  "at": [
+   24.677194802028275,
+   121.7690734017386
+  ],
+  "addr": "宜蘭縣羅東鎮",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "https://media.sketchfab.com/models/740bedb6dd2c4ffd836baf57a852e0c8/thumbnails/021ba7e6d5214561b335e6be6dec2832/fb201a12d7a04b7daadff11a8b6a1416.jpeg",
+  "img": "https://media.sketchfab.com/models/740bedb6dd2c4ffd836baf57a852e0c8/thumbnails/021ba7e6d5214561b335e6be6dec2832/588d4649d97c44eca75220cbfbed7cee.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "83686926824543879512c1501118fdba",
   "name": "汐止中正路福興宮 石獅子(點雲)",
   "date": "20220531",
@@ -573,9 +590,9 @@
   "desc": "",
   "kind": "石獅子&狛犬",
   "art": "石獅子",
-  "thumb": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/a82b5504732943bfb1cee51933cd5720/378f852b7bbb49c386175fe273652cf4.jpeg",
-  "img": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/a82b5504732943bfb1cee51933cd5720/fa9069454b364ca2818d3ed5826f9548.jpeg",
-  "mod": "2026-12-24"
+  "thumb": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/627d635c0e9c47a9883ecba83ee13656/3ccba6ad3d144c9d99b7498a33693b2f.jpeg",
+  "img": "https://media.sketchfab.com/models/5e586b04393845bebc9cc194ae8afa01/thumbnails/627d635c0e9c47a9883ecba83ee13656/17dafe3c647f4dc3bcf65bb2fc36dfb9.jpeg",
+  "mod": "2026-12-25"
  },
  {
   "uid": "86e2ceb48ac341ce9dc6079b6f0983d8",
