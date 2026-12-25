@@ -374,6 +374,23 @@
   "mod": "2026-12-25"
  },
  {
+  "uid": "195639fff9c34379af510e5d3a5a5603",
+  "name": "臺北市立美術館 黃土水《釋迦出山》(點雲)",
+  "date": "20230521",
+  "at": [
+   25.072301570103185,
+   121.52441028628064
+  ],
+  "addr": "台北市中山區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/195639fff9c34379af510e5d3a5a5603/thumbnails/18fab5b7613f4ff391d9cc2d0526ca17/b18815b21d2a48d8803f2eda0c9aa25a.jpeg",
+  "img": "https://media.sketchfab.com/models/195639fff9c34379af510e5d3a5a5603/thumbnails/18fab5b7613f4ff391d9cc2d0526ca17/89695b8504a84f24a7a17c6289b164ad.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "341828b9606a4aa78c7ae94e6e176885",
   "name": "圓山自然景觀公園 雕像",
   "date": "20230520",
@@ -593,6 +610,40 @@
   "thumb": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/6687cba9926c4bb9829468fed9b6476b/e53ebc5ffe5a465db85c06395031d8b6.jpeg",
   "img": "https://media.sketchfab.com/models/016f5b7f96604502bc691a716116fda3/thumbnails/6687cba9926c4bb9829468fed9b6476b/9d423a3dd74547f1aecf6573d54e610a.jpeg",
   "mod": "2026-12-24"
+ },
+ {
+  "uid": "0cede016e350409b9023b7d5bb567d94",
+  "name": "汐止公園 蹺蹺板(點雲)",
+  "date": "20210513",
+  "at": [
+   25.059681,
+   121.653548
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/0cede016e350409b9023b7d5bb567d94/thumbnails/4ef5475beaa84f2b9965c4904758f2bb/905a66448c1a4ade965fa35276e0e573.jpeg",
+  "img": "https://media.sketchfab.com/models/0cede016e350409b9023b7d5bb567d94/thumbnails/4ef5475beaa84f2b9965c4904758f2bb/407388fbe1674e239f4f8ca948c2b3f8.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
+  "uid": "e806403569cd4faea14c4432ba06b918",
+  "name": "汐止路邊 廢棄腳踏車(點雲)",
+  "date": "20210512",
+  "at": [
+   25.05967,
+   121.653903
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/e806403569cd4faea14c4432ba06b918/thumbnails/1ba0b69c27fd43718ff10a97002c591e/5da8b645acc54b34b252db99bda3612a.jpeg",
+  "img": "https://media.sketchfab.com/models/e806403569cd4faea14c4432ba06b918/thumbnails/1ba0b69c27fd43718ff10a97002c591e/ec7f344422d94d18802c694131a6e08b.jpeg",
+  "mod": "2026-12-25"
  },
  {
   "uid": "d0652fd28c0440abab5cc115d157ae15",
