@@ -223,14 +223,15 @@ let pinSpots=[];
 const map=L.map('map',{zoomSnap:.25,maxZoom:18,center:[30,130],zoom:5,maxBounds:[[14,92],[51,160]],zoomControl:false,fadeAnimation:!calm,zoomAnimation:!calm});
 map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>').addAttribution('Natural Earth');
 const side=()=>innerWidth>760?344:0,fit=(b,o)=>map.fitBounds(b,{paddingTopLeft:[side(),0],animate:!calm,...o});
+const taiwan=[[21.9,119.9],[25.4,122.1]];
 const jump=L.control({position:'topleft'});
 jump.onAdd=()=>{const d=L.DomUtil.create('div','jump');d.innerHTML='<button type="button">全圖</button><button type="button">台灣</button><button type="button">日本</button>';
-  L.DomEvent.disableClickPropagation(d);[...d.children].forEach((b,i)=>b.onclick=()=>fit([home,[[21.9,119.9],[25.4,122.1]],[[30.8,129.5],[41,141.8]]][i]));return d};
+  L.DomEvent.disableClickPropagation(d);[...d.children].forEach((b,i)=>b.onclick=()=>fit([home,taiwan,[[30.8,129.5],[41,141.8]]][i]));return d};
 jump.addTo(map);
 L.control.zoom({position:innerWidth>760?'bottomleft':'bottomright',zoomInTitle:'放大',zoomOutTitle:'縮小'}).addTo(map);
 const area=L.latLngBounds([[14,92],[51,160]]);
 const fitMin=()=>map.setMinZoom(map.getBoundsZoom(area,true));fitMin();map.on('resize',fitMin);
-fit(home,{animate:false});
+fit(taiwan,{animate:false});   // 開啟網站時的預設範圍；想改回全圖就把 taiwan 換成 home
 // 經緯線
 map.createPane('grid').style.zIndex=250;
 const tag=(at,html,anchor)=>L.marker(at,{zIndexOffset:-2000,interactive:false,keyboard:false,icon:L.divIcon({className:'deg',html,iconSize:null,iconAnchor:anchor})});
