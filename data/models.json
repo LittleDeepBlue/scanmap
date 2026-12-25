@@ -340,6 +340,40 @@
   "mod": "2026-12-25"
  },
  {
+  "uid": "3e302e5bf3b14450bc508eec2751a520",
+  "name": "太平國小博物館 黃土水《少女》",
+  "date": "20230521",
+  "at": [
+   25.062008378411722,
+   121.51193206479688
+  ],
+  "addr": "台北市大同區",
+  "rough": false,
+  "desc": "《少女》胸像（原題「ひさ子さん」，意為「久子小姐」）是臺灣近代雕塑先驅黃土水於 1920 年創作的大理石畢業作品，現於臺北市大同區太平國民小學的「太平國小博物館」黃土水專室常設展出，並於 2021 年獲指定為臺北市一般古物。",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/3e302e5bf3b14450bc508eec2751a520/thumbnails/1155eebca22f4a519110bcdc0cc3c2b3/ed45f6d6ce0a4ec3bcf97317a01dd6ce.jpeg",
+  "img": "https://media.sketchfab.com/models/3e302e5bf3b14450bc508eec2751a520/thumbnails/1155eebca22f4a519110bcdc0cc3c2b3/d7c258ccd7624f96a617742b5f8feba9.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
+  "uid": "e2c9bf99c57b49c7ab5cbe30d4040abc",
+  "name": "國立臺灣美術館 黃土水《甘露水》",
+  "date": "20230521",
+  "at": [
+   24.141379494868783,
+   120.66332996142677
+  ],
+  "addr": "台中市西區",
+  "rough": false,
+  "desc": "《甘露水》是臺灣雕塑先驅黃土水於 1919 年起創作、1921 年完成的大理石雕塑，也是臺灣首件等身高的現代大理石雕與首件女性裸體雕塑，現為中華民國國寶，常設於國立臺灣美術館。",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/e2c9bf99c57b49c7ab5cbe30d4040abc/thumbnails/c3f542bbb907446d873c7c3d28dbed10/a32a2c66c8b842568a6ea9805177fe25.jpeg",
+  "img": "https://media.sketchfab.com/models/e2c9bf99c57b49c7ab5cbe30d4040abc/thumbnails/c3f542bbb907446d873c7c3d28dbed10/bd4958bff7e84e9bb3e01042ee105233.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "341828b9606a4aa78c7ae94e6e176885",
   "name": "圓山自然景觀公園 雕像",
   "date": "20230520",
@@ -527,6 +561,23 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "86e2ceb48ac341ce9dc6079b6f0983d8",
+  "name": "汐止山區 廢棄摩托車",
+  "date": "20210716",
+  "at": [
+   25.048678,
+   121.659208
+  ],
+  "addr": "新北市汐止區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/86e2ceb48ac341ce9dc6079b6f0983d8/thumbnails/d6ba196817884db0b4a85fa82c523715/4761ea24546a4b639d19ecf667269b16.jpeg",
+  "img": "https://media.sketchfab.com/models/86e2ceb48ac341ce9dc6079b6f0983d8/thumbnails/d6ba196817884db0b4a85fa82c523715/d376bb277b704c54a0b6162c5c520cc6.jpeg",
+  "mod": "2026-12-25"
+ },
+ {
   "uid": "016f5b7f96604502bc691a716116fda3",
   "name": "汐止光明禪寺 雕像",
   "date": "20210710",
@@ -678,6 +729,23 @@
   "thumb": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/cb64fe48f4c24de6be837ec5594b7ffb/d439905dc0ca4fc59a9569673cf767dd.jpeg",
   "img": "https://media.sketchfab.com/models/25eb2a870df6462ab0dd58a4014381e0/thumbnails/cb64fe48f4c24de6be837ec5594b7ffb/948eb324d6bd4996a1e0ab129c6ed16e.jpeg",
   "mod": "2026-12-24"
+ },
+ {
+  "uid": "e074047348b3431eab1c0012c42ee5d3",
+  "name": "京都音羽稻荷大明神 狐狸",
+  "date": "20190708",
+  "at": [
+   34.99335062708184,
+   135.7851452381482
+  ],
+  "addr": "京都府京都市",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "https://media.sketchfab.com/models/e074047348b3431eab1c0012c42ee5d3/thumbnails/0a943e69cb0e48169f3a887f6062ff97/df84b832bbcb492d98f6b8bfefb8caf0.jpeg",
+  "img": "https://media.sketchfab.com/models/e074047348b3431eab1c0012c42ee5d3/thumbnails/0a943e69cb0e48169f3a887f6062ff97/78cc022a041a47c4979d2726310c4a4c.jpeg",
+  "mod": "2026-12-25"
  },
  {
   "uid": "932c9d2a0800410aaad6390976571945",
