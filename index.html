@@ -89,8 +89,8 @@ aside>*{pointer-events:auto}
 .panel{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;margin-bottom:12px}
 #list{list-style:none;margin:0;padding:0;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent;flex:0 1 auto}
 #list li+li{border-top:1px solid var(--rule)}
-#list button{width:100%;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;padding:8px 12px;background:none;border:0}
-#list button:hover{background:var(--panel)}#list button:focus-visible{outline-offset:-3px}
+#list a[data-id]{box-sizing:border-box;width:100%;display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;padding:8px 12px}
+#list a[data-id]:hover{background:var(--panel)}#list a[data-id]:focus-visible{outline-offset:-3px}
 #list [aria-current=true]{background:var(--tint)}
 .pic{display:grid;place-items:center;width:84px;height:54px;background:var(--sea);overflow:hidden}
 .pic svg{height:50px;width:84px}.pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -455,11 +455,11 @@ let all=[],kind='',cur=null;const pins=L.layerGroup().addTo(map);
 const hits=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!kind||s.kind===kind)&&(s.name+s.addr+s.desc).toLowerCase().includes(q))};
 // 小圖：有 3D 模型就用 Sketchfab 的縮圖，只有照片就用第一張；讀不到就用插圖
 const pic=(s,src=s.uid?s.thumb:s.photos[0]?.src)=>src?`<img src="${esc(src)}" alt="" loading="lazy"${/^https?:/i.test(src)&&!s.uid?' referrerpolicy="no-referrer"':''}>`:face(s.art);
-$('list').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=all.find(s=>s.id===e.target.closest('button').dataset.id);if(s.uid)s.thumb='';e.target.parentNode.innerHTML=face(s.art)}},true);
+$('list').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=all.find(s=>s.id===e.target.closest('a').dataset.id);if(s.uid)s.thumb='';e.target.parentNode.innerHTML=face(s.art)}},true);
 function drawList(){
   const z=map.getSize(),b=L.latLngBounds(map.containerPointToLatLng([side(),z.y]),map.containerPointToLatLng([z.x,0])),r=hits().filter(s=>!$('inview').checked||s.at&&b.contains(s.at));
   $('count').textContent=`共 ${r.length} 件`;
-  $('list').innerHTML=r.map(s=>`<li><button data-id="${esc(s.id)}" aria-current="${s===cur}"><span class="pic">${pic(s)}</span><span><b>${esc(s.name)}</b><small>${esc(s.addr||s.kind)}${s.at?'':'（找不到位置）'}</small></span></button></li>`).join('')||`<li class="none">${all.length?'這裡沒有符合的雕像，換個關鍵字或移動地圖看看。':'目前還沒有掃描資料。'}</li>`;
+  $('list').innerHTML=r.map(s=>`<li><a data-id="${esc(s.id)}" href="scans/${esc(s.id.replace(/^[mp]-/,''))}/" aria-current="${s===cur}"><span class="pic">${pic(s)}</span><span><b>${esc(s.name)}</b><small>${esc(s.addr||s.kind)}${s.at?'':'（找不到位置）'}</small></span></a></li>`).join('')||`<li class="none">${all.length?'這裡沒有符合的雕像，換個關鍵字或移動地圖看看。':'目前還沒有掃描資料。'}</li>`;
 }
 /* 圖釘說明框：只在有滑鼠的裝置出現，不用等待 */
 const tip=Object.assign(document.createElement('div'),{id:'tip',hidden:true});document.body.append(tip);
@@ -593,7 +593,8 @@ function shootArt(){
   return one+two+three+four;
 }
 $('guide').onclick=e=>{if(e.target===$('guide')||e.target.closest('.bar button'))$('guide').close()};   // 點燈箱外面也會關閉
-$('list').onclick=e=>{const b=e.target.closest('button');if(b)open(all.find(s=>s.id===b.dataset.id))};
+// 列表是連到單頁的真連結，搜尋引擎才找得到；一般點擊仍開預覽視窗，Ctrl 或中鍵會在新分頁打開單頁
+$('list').onclick=e=>{const b=e.target.closest('a[data-id]');if(!b||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(all.find(s=>s.id===b.dataset.id))};
 $('q').oninput=draw;$('inview').onchange=drawList;
 document.querySelector('.kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);draw()};
 map.on('zoomend',drawPins).on('moveend',()=>{if($('inview').checked)drawList()});
