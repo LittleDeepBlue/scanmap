@@ -1,5 +1,5 @@
 /* 產生給搜尋引擎和分享預覽用的檔案。由 update.js 在每次更新時呼叫，不用自己執行。
-   產生：sitemap.xml、每件掃描一頁 scans/<Sketchfab 編號>/，並把掃描清單寫進首頁。
+   產生：sitemap.xml、每件掃描一頁 scans/<編號>/，並把掃描清單寫進首頁。
    這些檔案只會放到網站上，不會存回 GitHub，所以在檔案列表裡看不到是正常的。 */
 const fs=require('fs'),path=require('path');
 const SITE='https://littledeepblue.github.io/scanmap/',NAME='小深藍的掃描地圖',SUB='石獅子、狛犬和其他';
@@ -8,13 +8,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const json=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,'\\u003c')}</script>`;
 const day=(d,c)=>d?d.replace(/(....)(..)(..)/,`$1${c}$2${c}$3`):'';
 const cut=(s,n)=>{const a=[...s.replace(/\s+/g,' ').trim()];return a.length>n?a.slice(0,n-1).join('')+'…':a.join('')};
-const link=s=>`${SITE}scans/${s.uid}/`;
-const about=s=>cut(`${s.name}的 3D 掃描${s.addr?`，位於${s.addr}`:''}。${s.desc||'可以線上旋轉、放大檢視，並在地圖上查看位置。'}`,150);
+const id=s=>s.uid||s.key,link=s=>`${SITE}scans/${id(s)}/`;
+const full=u=>/^https?:/i.test(u)?u:SITE+u,cover=s=>s.img||s.thumb||(s.photos?.[0]?full(s.photos[0].src):'');
+const what=s=>s.uid?'3D 掃描':'照片';
+const about=s=>cut(`${s.name}的${s.uid?' 3D 掃描':'照片'}${s.addr?`，位於${s.addr}`:''}。${s.desc||(s.uid?'可以線上旋轉、放大檢視，並在地圖上查看位置。':'可以在地圖上查看位置。')}`,150);
 
 function page(s){
-  const title=`${s.name} 3D 掃描｜${NAME}`,img=s.img||s.thumb;
+  const title=`${s.name} ${what(s)}｜${NAME}`,img=cover(s),shots=s.photos||[];
   const where=[s.kind,s.addr,day(s.date,'.')].filter(Boolean).join('，');
-  const ld={'@context':'https://schema.org','@type':'3DModel',name:s.name,description:about(s),url:link(s),embedUrl:`https://sketchfab.com/models/${s.uid}/embed`,sameAs:`https://sketchfab.com/3d-models/${s.uid}`,
+  const ld={'@context':'https://schema.org','@type':s.uid?'3DModel':'CreativeWork',name:s.name,description:about(s),url:link(s),...(s.uid?{embedUrl:`https://sketchfab.com/models/${s.uid}/embed`,sameAs:`https://sketchfab.com/3d-models/${s.uid}`}:{}),
+    ...(shots.some(p=>!p.yt)?{image:shots.filter(p=>!p.yt).map(p=>full(p.src))}:{}),
     ...(img?{thumbnailUrl:img}:{}),...(s.date?{dateCreated:day(s.date,'-')}:{}),inLanguage:'zh-Hant-TW',creator:{'@type':'Person',name:'小深藍',url:'https://sketchfab.com/littledeepblue'},isPartOf:{'@type':'WebSite',name:NAME,url:SITE},
     ...(s.at?{contentLocation:{'@type':'Place',...(s.addr?{name:s.addr}:{}),geo:{'@type':'GeoCoordinates',latitude:s.at[0],longitude:s.at[1]}}}:{})};
   return `<!DOCTYPE html>
@@ -56,9 +59,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
   <h1>${esc(s.name)}</h1>
   <p class="soft">${esc(where)}</p>
-  <iframe title="${esc(s.name)} 3D 模型" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${s.uid}/embed?dnt=1"></iframe>
+  ${s.uid?`<iframe title="${esc(s.name)} 3D 模型" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${s.uid}/embed?dnt=1"></iframe>`:''}
   ${s.desc?`<p class="text">${esc(s.desc)}</p>`:''}
-  <p class="go"><a href="../../#m-${s.uid}">在掃描地圖上查看</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${s.at}">在 Google 地圖查看</a>`:''}</p>
+  ${shots.map((p,i)=>`<figure>${p.yt?`<iframe title="${esc(p.cap||s.name+' 影片')}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${p.yt}${p.start?'?start='+p.start:''}"></iframe>`
+    :`<img src="${esc(/^https?:/i.test(p.src)?p.src:'../../'+p.src)}" alt="${esc(s.name+(p.cap?'，'+p.cap:` 照片 ${i+1}`))}" loading="lazy"${/^https?:/i.test(p.src)?' referrerpolicy="no-referrer"':''}>`}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}</figure>`).join('\n  ')}
+  <p class="go"><a href="../../#${s.uid?'m-'+s.uid:'p-'+s.key}">在掃描地圖上查看</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${s.at}">在 Google 地圖查看</a>`:''}</p>
 </main>
 <footer><a href="../../">回到地圖</a></footer>
 </body>
@@ -69,7 +74,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 function build(){
   const list=JSON.parse(fs.readFileSync(path.join(root,'data/models.json'),'utf8'));
   const dir=path.join(root,'scans');fs.rmSync(dir,{recursive:true,force:true});
-  for(const s of list){fs.mkdirSync(path.join(dir,s.uid),{recursive:true});fs.writeFileSync(path.join(dir,s.uid,'index.html'),page(s))}
+  for(const s of list){fs.mkdirSync(path.join(dir,id(s)),{recursive:true});fs.writeFileSync(path.join(dir,id(s),'index.html'),page(s))}
 
   // 首頁：放入掃描清單，搜尋引擎不用執行程式也讀得到（網頁載入後會換成互動列表）
   const file=path.join(root,'index.html');let h=fs.readFileSync(file,'utf8');
@@ -77,14 +82,14 @@ function build(){
     mainEntity:{'@type':'ItemList',numberOfItems:list.length,itemListElement:list.map((s,i)=>({'@type':'ListItem',position:i+1,name:s.name,url:link(s)}))}};
   const put=(a,b,c)=>{if(!a.test(h))throw new Error('index.html 找不到要放入'+c+'的位置');h=h.replace(a,()=>b)};
   put(/<!--清單資料-->[\s\S]*?<!--\/清單資料-->/,`<!--清單資料-->${json(ld)}<!--/清單資料-->`,'清單資料');
-  put(/<ul id="list">[\s\S]*?<\/ul>/,`<ul id="list">${list.map(s=>`<li><a href="scans/${s.uid}/">${esc(s.name)}${s.addr?`，${esc(s.addr)}`:''}</a></li>`).join('')}</ul>`,'列表');
+  put(/<ul id="list">[\s\S]*?<\/ul>/,`<ul id="list">${list.map(s=>`<li><a href="scans/${id(s)}/">${esc(s.name)}${s.addr?`，${esc(s.addr)}`:''}</a></li>`).join('')}</ul>`,'列表');
   fs.writeFileSync(file,h);
 
   // sitemap：首頁和每件掃描
   const newest=list.map(s=>s.mod||'').sort().at(-1);
   const url=(loc,mod,img)=>`<url><loc>${loc}</loc>${mod?`<lastmod>${mod}</lastmod>`:''}${img?`<image:image><image:loc>${esc(img)}</image:loc></image:image>`:''}</url>`;
   const urls=[url(SITE,newest)];
-  for(const s of list)urls.push(url(link(s),s.mod,s.img||s.thumb));
+  for(const s of list)urls.push(url(link(s),s.mod,cover(s)));
   fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
   return urls.length;
 }

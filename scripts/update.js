@@ -1,8 +1,9 @@
 /* 從 Sketchfab 同步資料，產生 data/models.json。由 GitHub Actions 執行：每天一次，或手動按 Run workflow。
    規則：
    名稱   20261108_大溪神社_石獅子 → 日期、顯示名稱、分類（有「獅」或「狛」就是石獅子&狛犬）
-   說明   位置：GPS 或地址        → 有這一行才會出現在網站上，其餘文字是補充說明 */
-const fs=require('fs'),path=require('path');
+   說明   位置：GPS 或地址        → 有這一行才會出現在網站上，其餘文字是補充說明
+   照片   photos/ 資料夾，由 photos.js 讀取，名稱和位置相同就併到同一件 */
+const fs=require('fs'),path=require('path'),{readPhotos,match,metres}=require('./photos.js');
 const USER='littledeepblue';
 const root=path.join(__dirname,'..'),out=path.join(root,'data/models.json'),cache=path.join(root,'data/places.json');
 const SF=process.env.SKETCHFAB||'https://api.sketchfab.com',NM=process.env.NOMINATIM||'https://nominatim.openstreetmap.org',GAP=+(process.env.GAP??1500);
@@ -116,31 +117,49 @@ async function main(){
   const read=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch(e){return{}}};
   const old=read(cache),now={},show=[],hidden=[],warn=[],found=[],models=await allModels();
   // mod：內容最後變動的日期，給 sitemap 用；內容沒變就沿用上次的
-  const today=new Date(Date.now()+288e5).toISOString().slice(0,10),before=read(out),past=new Map((Array.isArray(before)?before:[]).map(s=>[s.uid,s]));
-  for(const m of models){
-    const n=readName(m.name),t=readText(m.description);
-    if(!t||!t.place){hidden.push(m.name);continue}
+  const today=new Date(Date.now()+288e5).toISOString().slice(0,10),before=read(out),past=new Map((Array.isArray(before)?before:[]).map(s=>[s.uid||s.key,s]));
+  // 位置 → 座標與地名；label 是紀錄裡顯示的名字
+  async function locate(t,name,label){
     const key=t.at?t.at.join(','):t.place;let hit=now[key]||old[key];if(hit&&!hit.at&&!hit.addr)hit=null;   // 以前查不到的，這次重查
     // 台灣地點以前只查到縣市的也重查；查詢失敗就沿用舊的
     const stale=hit;if(t.at&&!now[key]&&TW.includes(hit?.addr))hit=null;
     if(!hit)if(!t.at&&/^https?:/i.test(t.place))hit=null;
-      else try{hit=t.at?await toAddr(t.at):await toGps(t.place,n.name)}catch(e){warn.push(`${m.name}：${e.message}，下次更新會再試`)}
+      else try{hit=t.at?await toAddr(t.at):await toGps(t.place,name)}catch(e){warn.push(`${label}：${e.message}，下次更新會再試`)}
     hit||=stale;
-    if(hit?.note){console.log(`${m.name} 查不到鄉鎮市區，地圖服務回傳：${hit.note}`);delete hit.note}
+    if(hit?.note){console.log(`${label} 查不到鄉鎮市區，地圖服務回傳：${hit.note}`);delete hit.note}
     if(t.at&&hit?.addr)hit.addr=trad(hit.addr);   // 只改 GPS 換來的地名，自己填的地址不動
     if(hit?.at||hit?.addr)now[key]=hit;
-    if(!t.at&&hit?.at)found.push(`${m.name}：${hit.rough?'概略位置':'準確位置'}（查到「${hit.by||t.place}」）`);
+    if(!t.at&&hit?.at)found.push(`${label}：${hit.rough?'概略位置':'準確位置'}（查到「${hit.by||t.place}」）`);
     const at=t.at||hit?.at||null;
-    if(!at)warn.push(`${m.name}：找不到「${t.place}」的位置，請改寫地址或改填 GPS`);
+    if(!at)warn.push(`${label}：找不到「${t.place}」的位置，請改寫地址或改填 GPS`);
+    return{at,addr:t.at?hit?.addr||'':/^https?:/i.test(t.place)?'':t.place,rough:t.rough||!!hit?.rough};
+  }
+  for(const m of models){
+    const n=readName(m.name),t=readText(m.description);
+    if(!t||!t.place){hidden.push(m.name);continue}
+    const w=await locate(t,n.name,m.name);
     const im=(m.thumbnails?.images||[]).filter(i=>i.url).sort((a,b)=>a.width-b.width);
     const up=new Date((m.publishedAt||m.createdAt||'').replace(/\.\d+$/,'')+'Z'),day=isNaN(up)?'':new Date(+up+288e5).toISOString().slice(0,10).replace(/-/g,'');
-    const item={uid:m.uid,name:n.name,date:n.date||day,at,addr:t.at?hit?.addr||'':/^https?:/i.test(t.place)?'':t.place,rough:t.rough||!!hit?.rough,desc:t.desc,kind:n.kind,art:n.art,thumb:(im.find(i=>i.width>=200)||im.at(-1))?.url||'',img:(im.find(i=>i.width>=1000)||im.at(-1))?.url||''};
-    const {mod,...same}=past.get(m.uid)||{};
-    show.push({...item,mod:mod&&JSON.stringify(same)===JSON.stringify(item)?mod:today});
+    show.push({uid:m.uid,name:n.name,date:n.date||day,...w,desc:t.desc,kind:n.kind,art:n.art,thumb:(im.find(i=>i.width>=200)||im.at(-1))?.url||'',img:(im.find(i=>i.width>=1000)||im.at(-1))?.url||''});
   }
+  // 照片：名稱和位置都相同就併到 3D 模型，否則自己一個地點
+  const shots=readPhotos(path.join(root,'photos'),{readName,readText}),models3d=[...show],pics=[];warn.push(...shots.warn);
+  for(const p of shots.items){
+    const label=`photos/${p.base}.md`;
+    let w=null,{hit,same}=match(p,models3d);
+    if(!p.photos.length){warn.push(`${label}：沒有照片或影片`);continue}
+    if(!hit&&p.place){w=await locate(p,p.name,label);if(!p.at&&w.at)({hit,same}=match({...p,at:w.at},models3d))}
+    const count=`${p.photos.length} 個素材`;
+    if(hit){hit.photos=[...(hit.photos||[]),...p.photos];if(p.desc&&p.desc!==hit.desc)hit.desc=[hit.desc,p.desc].filter(Boolean).join('\n\n');pics.push(`${p.name}：${count}，併入同名的 3D 模型`);continue}
+    if(!p.place){warn.push(`${label}：${same.length?`有 ${same.length} 件同名同日期的 3D 模型，請加上「位置：」才分得出是哪一件`:'找不到同名的 3D 模型；如果是只有照片的地點，請加上「位置：」'}`);continue}
+    const far=w.at&&same.filter(m=>m.at).map(m=>metres(w.at,m.at)).sort((a,b)=>a-b)[0];
+    if(far)warn.push(`${label}：有同名的 3D 模型，但位置相差約 ${Math.round(far)} 公尺，所以當成另一個地點`);
+    show.push({uid:'',key:p.key,name:p.name,date:p.date,...w,desc:p.desc,kind:p.kind,art:p.art,thumb:'',img:'',photos:p.photos});pics.push(`${p.name}：${count}，獨立的地點`);
+  }
+  for(const s of show){const {mod,...same}=past.get(s.uid||s.key)||{};s.mod=mod&&JSON.stringify(same)===JSON.stringify(s)?mod:today}
   show.sort((a,b)=>b.date.localeCompare(a.date));
   fs.writeFileSync(out,JSON.stringify(show,null,1)+'\n');fs.writeFileSync(cache,JSON.stringify(now,null,1)+'\n');
-  const md=[`## 更新結果`,`Sketchfab 共 ${models.length} 件，網站顯示 **${show.length}** 件。`,...(warn.length?['','### 需要處理',...warn.map(w=>'- '+w)]:[]),...(found.length?['','### 用地址查到的位置',...found.map(w=>'- '+w)]:[]),...(hidden.length?['',`### 說明欄沒有「位置」，所以沒有顯示（${hidden.length} 件）`,...hidden.map(w=>'- '+w)]:[])].join('\n');
+  const md=[`## 更新結果`,`Sketchfab 共 ${models.length} 件，網站顯示 **${show.length}** 件。`,...(pics.length?['','### 照片與影片',...pics.map(w=>'- '+w)]:[]),...(warn.length?['','### 需要處理',...warn.map(w=>'- '+w)]:[]),...(found.length?['','### 用地址查到的位置',...found.map(w=>'- '+w)]:[]),...(hidden.length?['',`### 說明欄沒有「位置」，所以沒有顯示（${hidden.length} 件）`,...hidden.map(w=>'- '+w)]:[])].join('\n');
   console.log(md);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md+'\n');
   for(const w of warn)console.log('::warning::'+w);
 }
