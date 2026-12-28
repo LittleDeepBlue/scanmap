@@ -197,7 +197,7 @@ main{position:absolute;inset:0;overflow:hidden}
 /* 電腦版：預覽視窗左上角的「拉寬」按鈕，想改寬度就改 840px（原本 560px） */
 #widen{display:none}
 @media(min-width:1030px){
-  #card{width:min(560px,calc(100% - 390px));border-top-left-radius:0;transition:opacity .18s,translate .18s,display .18s allow-discrete,width .25s}
+  #card{width:min(560px,calc(100% - 390px));border-top-left-radius:0}
   #card.wide{width:min(840px,calc(100% - 390px))}
   #widen{display:grid;place-items:center;position:absolute;top:-1px;right:100%;width:34px;height:44px;padding:0;background:var(--bg);border:1px solid var(--soft);border-right-color:var(--bg);border-radius:var(--round) 0 0 var(--round)}
   #widen:hover{background:var(--panel)}
@@ -212,7 +212,7 @@ main{position:absolute;inset:0;overflow:hidden}
 }
 /* 淡入淡出：速度改這裡的 .18s 就好；裝置設定「減少動態效果」時會自動關閉 */
 @keyframes fade{from{opacity:0}}
-#card{transition:opacity .18s,translate .18s,display .18s allow-discrete}
+#card{transition:opacity .18s,translate .18s,display .18s allow-discrete,width .25s}   /* width 是拉寬、收回的動態 */
 #card[hidden]{opacity:0;translate:0 6px;pointer-events:none}
 @starting-style{#card:not([hidden]){opacity:0;translate:0 6px}}
 #view>*,#assets{animation:fade .2s}
