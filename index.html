@@ -146,7 +146,7 @@ aside>*{pointer-events:auto}
 
 <style>
 main{position:absolute;inset:0;overflow:hidden}
-@media(min-width:761px){#map .leaflet-left{left:344px}}
+@media(min-width:761px){#map .leaflet-left{left:344px}#map .leaflet-bottom.leaflet-left .leaflet-control{margin-bottom:52px}}   /* ＋− 的底邊和左側列表齊平 */
 @media(min-width:1030px){#map .leaflet-bottom.leaflet-left{transition:left .25s}.folded #map .leaflet-bottom.leaflet-left{left:2px}}
 #map{position:absolute;inset:0;background:var(--sea);font:inherit;z-index:0}
 .cast{fill:var(--cast)}.block{fill:var(--home);stroke:var(--coast)}.near{fill:var(--other)}.grid{stroke:var(--grid);fill:none}
@@ -220,7 +220,7 @@ main{position:absolute;inset:0;overflow:hidden}
 #assets{overflow-x:auto;border-bottom:1px solid var(--rule);flex:none}
 @media(min-width:1030px){
   /* 上方留給拉寬按鈕，下方留給地圖的縮放按鈕 */
-  #assets{position:absolute;top:51px;right:calc(100% + 8px);max-height:calc(100% - 139px);flex-direction:column;overflow:hidden auto;border:1px solid var(--soft);border-radius:var(--round);box-shadow:var(--lift)}
+  #assets{position:absolute;top:51px;right:calc(100% + 8px);max-height:calc(100% - 181px);flex-direction:column;overflow:hidden auto;border:1px solid var(--soft);border-radius:var(--round);box-shadow:var(--lift)}
   .has-assets #card{width:min(560px,calc(100% - 510px))}
   .has-assets #card.wide{width:min(840px,calc(100% - 510px))}
   .folded #card.wide{width:min(840px,calc(100% - 180px))}
