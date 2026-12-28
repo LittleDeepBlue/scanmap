@@ -197,7 +197,7 @@ main{position:absolute;inset:0;overflow:hidden}
 /* 電腦版：預覽視窗左上角的「拉寬」按鈕，想改寬度就改 840px（原本 560px） */
 #widen{display:none}
 @media(min-width:1030px){
-  #card{width:min(560px,calc(100% - 390px));border-top-left-radius:0;transition:width .25s}
+  #card{width:min(560px,calc(100% - 390px));border-top-left-radius:0;transition:opacity .18s,translate .18s,display .18s allow-discrete,width .25s}
   #card.wide{width:min(840px,calc(100% - 390px))}
   #widen{display:grid;place-items:center;position:absolute;top:-1px;right:100%;width:34px;height:44px;padding:0;background:var(--bg);border:1px solid var(--soft);border-right-color:var(--bg);border-radius:var(--round) 0 0 var(--round)}
   #widen:hover{background:var(--panel)}
@@ -210,6 +210,18 @@ main{position:absolute;inset:0;overflow:hidden}
  #hint{left:12px;right:12px;top:68px;transform:none}
  #card{position:fixed;inset:10px 10px 18px;width:auto;z-index:1000}
 }
+/* 淡入淡出：速度改這裡的 .18s 就好；裝置設定「減少動態效果」時會自動關閉 */
+@keyframes fade{from{opacity:0}}
+#card{transition:opacity .18s,translate .18s,display .18s allow-discrete}
+#card[hidden]{opacity:0;translate:0 6px;pointer-events:none}
+@starting-style{#card:not([hidden]){opacity:0;translate:0 6px}}
+#view>*,#assets{animation:fade .2s}
+#tip{animation:fade .1s}
+#guide{opacity:0;translate:0 8px;transition:opacity .18s,translate .18s,display .18s allow-discrete,overlay .18s allow-discrete}
+#guide::backdrop{opacity:0;transition:opacity .18s,display .18s allow-discrete,overlay .18s allow-discrete}
+#guide[open]{opacity:1;translate:0 0}#guide[open]::backdrop{opacity:1}
+@starting-style{#guide[open]{opacity:0;translate:0 8px}#guide[open]::backdrop{opacity:0}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 /* 素材列表：電腦版在預覽視窗左側直排，平板和手機在預覽視窗裡橫排 */
 #assets{display:flex;gap:6px;padding:6px;background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
 #assets button{flex:none;width:100px;padding:5px;background:none;border:1px solid transparent;border-radius:calc(var(--round) - 1px);font-size:14px;line-height:1.35;text-align:center;color:var(--soft)}
@@ -325,9 +337,9 @@ function themeButton(){
 }
 $('theme').onclick=()=>{
   const next=isDark()?'light':'dark',auto=(next==='dark')===deviceDark.matches;   // 和裝置一樣時就恢復自動
-  if(auto)delete rootEl.dataset.theme;else rootEl.dataset.theme=next;
+  const change=()=>{if(auto)delete rootEl.dataset.theme;else rootEl.dataset.theme=next;themeButton()};
+  document.startViewTransition&&!calm?document.startViewTransition(change):change();
   try{auto?localStorage.removeItem('scanmap-theme'):localStorage.setItem('scanmap-theme',next)}catch(e){}
-  themeButton();
 };
 deviceDark.addEventListener('change',themeButton);themeButton();
 L.control.zoom({position:innerWidth>760?'bottomleft':'bottomright',zoomInTitle:'放大',zoomOutTitle:'縮小'}).addTo(map);
@@ -545,7 +557,7 @@ function showInList(){
   const a=l.getBoundingClientRect(),b=e.getBoundingClientRect();
   if(b.top<a.top)l.scrollTop-=a.top-b.top;else if(b.bottom>a.bottom)l.scrollTop+=b.bottom-a.bottom;
 }
-function shut(){cur=null;drawAssets();$('card').hidden=true;$('view').innerHTML='';history.replaceState(null,'','#');draw()}
+function shut(){cur=null;$('card').hidden=true;setTimeout(()=>{if(!cur){drawAssets();$('view').innerHTML=''}},calm?0:190);history.replaceState(null,'','#');draw()}
 $('close').onclick=shut;
 $('fold').onclick=e=>{
   const on=document.querySelector('.app').classList.toggle('folded'),b=e.currentTarget,t=on?'展開列表':'收起列表';
