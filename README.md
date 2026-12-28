@@ -35,7 +35,6 @@
 ## 更新網站
 
 - 每天台灣時間凌晨 3 點多自動更新。
-- 照片與影片的加法：[photos/README.md](photos/README.md)
 
 ## 圖資與字型
 
