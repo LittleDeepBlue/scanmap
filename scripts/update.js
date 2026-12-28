@@ -43,6 +43,9 @@ async function ask(kind,params){
 }
 const TW='台北市 新北市 桃園市 台中市 台南市 高雄市 基隆市 新竹市 嘉義市 新竹縣 苗栗縣 彰化縣 南投縣 雲林縣 嘉義縣 屏東縣 宜蘭縣 花蓮縣 台東縣 澎湖縣 金門縣 連江縣'.split(' ');
 const tai=s=>s.replace(/臺/g,'台');
+// 地圖服務傳回的地名有時夾雜簡體字或日文漢字，統一換成正體字。兩個字一組：前面是原字，後面是正體字，遇到新的字加在最後面就好
+const SWAP=new Map('县縣県縣东東广廣広廣岛島冈岡爱愛静靜长長叶葉冲沖绳繩縄繩鸟鳥马馬龙龍竜龍儿兒宫宮关關関關泷瀧滝瀧桥橋仓倉徳德贺賀库庫户戶戸戶樱櫻桜櫻条條丰豐豊豐门門见見镰鎌滨濱浜濱泽澤沢澤国國区區乡鄉郷鄉镇鎮鎭鎮芦蘆带帶帯帶气氣気氣湾灣万萬峡峽塩鹽盐鹽会會旧舊稲稻荣榮栄榮恵惠斎齋斋齋须須饭飯铃鈴锦錦钟鐘银銀铁鐵鉄鐵陆陸阳陽阴陰际際隐隱总總総總纪紀绫綾网網罗羅涩澀渋澀浅淺渊淵温溫满滿満滿滩灘泻潟枥栃歧岐师師币幣参參双雙坛壇壱壹声聲寿壽対對専專巻卷庁廳応應拝拜拡擴覇霸横橫歩步毎每涌湧瀬瀨濑瀨焼燒烧燒狭狹狮獅瑶瑤画畫砺礪礼禮蔵藏薬藥药藥蛍螢覚覺読讀軽輕轻輕辺邊边邊逻邏遥遙郑鄭釈釋険險霊靈頼賴赖賴顔顏駅驛驹駒鹤鶴鹰鷹麦麥黒黑齐齊'.match(/../gu).map(p=>[...p]));
+const trad=s=>[...s].map(c=>SWAP.get(c)||c).join('');
 // 把地址拆成縣市、鄉鎮市區、路、門牌；郵遞區號、里、鄰對查詢沒有幫助，先拿掉
 function splitAddr(raw){
   let s=tai(raw.normalize('NFKC')).replace(/\s+/g,'').replace(/^(台灣|日本)[,、]?/,'').replace(/^〒?\d{3}(-?\d{2,4})?(?=\D)/,'').replace(/^(台灣|日本)/,'');
@@ -124,6 +127,7 @@ async function main(){
       else try{hit=t.at?await toAddr(t.at):await toGps(t.place,n.name)}catch(e){warn.push(`${m.name}：${e.message}，下次更新會再試`)}
     hit||=stale;
     if(hit?.note){console.log(`${m.name} 查不到鄉鎮市區，地圖服務回傳：${hit.note}`);delete hit.note}
+    if(t.at&&hit?.addr)hit.addr=trad(hit.addr);   // 只改 GPS 換來的地名，自己填的地址不動
     if(hit?.at||hit?.addr)now[key]=hit;
     if(!t.at&&hit?.at)found.push(`${m.name}：${hit.rough?'概略位置':'準確位置'}（查到「${hit.by||t.place}」）`);
     const at=t.at||hit?.at||null;
@@ -140,7 +144,7 @@ async function main(){
   console.log(md);if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,md+'\n');
   for(const w of warn)console.log('::warning::'+w);
 }
-module.exports={readName,readText,splitAddr};
+module.exports={readName,readText,splitAddr,trad};
 if(require.main===module)main().catch(e=>{console.log(`::error::這次沒有更新，網站保留上次的資料。原因：${e.message}`);process.exitCode=1}).then(()=>{
   // 就算 Sketchfab 連不上，也用上次的資料產生 sitemap 和單頁
   try{console.log(`sitemap 共 ${require('./seo.js').build()} 個網址`)}catch(e){console.log(`::error::sitemap 和 SEO 資訊沒有產生。原因：${e.message}`);process.exitCode=1}
