@@ -901,6 +901,39 @@
   "mod": "2026-12-25"
  },
  {
+  "uid": "",
+  "key": "788db99cc481",
+  "name": "汐止忠順廟 狛犬",
+  "date": "20200930",
+  "at": [
+   24.8843,
+   121.2845
+  ],
+  "addr": "桃園市大溪區",
+  "rough": false,
+  "desc": "",
+  "kind": "石獅子&狛犬",
+  "art": "狛犬",
+  "thumb": "",
+  "img": "",
+  "photos": [
+   {
+    "src": "photos/20200930_%E6%B1%90%E6%AD%A2%E5%BF%A0%E9%A0%86%E5%BB%9F_%E7%8B%9B%E7%8A%AC_1.webp",
+    "cap": "阿形"
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/5/5a/%E6%B1%90%E6%AD%A2%E7%A5%9E%E7%A4%BE%E7%8B%9B%E7%8A%AC.jpg",
+    "cap": "吽形"
+   },
+   {
+    "src": "https://i.ytimg.com/vi/Sv84a0S7nUo/hqdefault.jpg",
+    "yt": "Sv84a0S7nUo",
+    "cap": "導覽影片"
+   }
+  ],
+  "mod": "2026-12-28"
+ },
+ {
   "uid": "6cdbfca10ffb45da954567c194e01c04",
   "name": "高雄橋頭糖廠 狛犬",
   "date": "20200929",
