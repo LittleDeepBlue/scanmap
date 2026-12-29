@@ -65,7 +65,13 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/6cb5fe40d9f744c3bdf46be66d90cfa7/thumbnails/459b77490f744b46a66037d5d14b551e/486a4a6309e342b0b3437d3f26b4321f.jpeg",
   "img": "https://media.sketchfab.com/models/6cb5fe40d9f744c3bdf46be66d90cfa7/thumbnails/459b77490f744b46a66037d5d14b551e/39f8ac4e3efd41d787a79f709142f9df.jpeg",
-  "mod": "2026-12-24"
+  "photos": [
+   {
+    "src": "photos/20260726_%E4%B9%BE%E8%8F%AF%E5%8D%81%E5%85%AB%E7%8E%8B%E5%85%AC%E5%BB%9F_%E7%8B%97%E5%85%AC%E5%B0%8F%E9%9B%95%E5%83%8F_1.webp",
+    "cap": "牆上多尊狗公雕像"
+   }
+  ],
+  "mod": "2026-12-29"
  },
  {
   "uid": "5552f56cec6144be85da5f5870972eb8",
