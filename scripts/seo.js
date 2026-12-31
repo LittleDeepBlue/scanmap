@@ -5,13 +5,17 @@ const fs=require('fs'),path=require('path');
 const SITE='https://littledeepblue.github.io/scanmap/',NAME='小深藍的掃描地圖',SUB='石獅子、狛犬和其他';
 const root=process.env.SITE_DIR||path.join(__dirname,'..');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// 說明文字裡的 [文字](網址) 和單獨的網址會變成連結；index.html 有同樣的一份
+const LINK=/\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|https?:\/\/[^\s<>()「」『』（）【】，。、；！？]+/g;
+const plain=t=>String(t||'').replace(LINK,(m,a)=>a||m);
+const linked=t=>{let h='',i=0;for(const m of String(t||'').matchAll(LINK)){const u=m[2]||m[0].replace(/[.,;:!?]+$/,'');h+=esc(t.slice(i,m.index))+`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(m[1]||u)}</a>`;i=m.index+(m[2]?m[0]:u).length}return h+esc(String(t||'').slice(i))};
 const json=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g,'\\u003c')}</script>`;
 const day=(d,c)=>d?d.replace(/(....)(..)(..)/,`$1${c}$2${c}$3`):'';
 const cut=(s,n)=>{const a=[...s.replace(/\s+/g,' ').trim()];return a.length>n?a.slice(0,n-1).join('')+'…':a.join('')};
 const id=s=>s.uid||s.key,link=s=>`${SITE}scans/${id(s)}/`;
 const full=u=>/^https?:/i.test(u)?u:SITE+u,cover=s=>s.img||s.thumb||(s.photos?.[0]?full((s.photos.find(p=>p.cover)||s.photos[0]).src):'');
 const what=s=>s.uid?'3D 掃描':'照片';
-const about=s=>cut(`${s.name}的${s.uid?' 3D 掃描':'照片'}${s.addr?`，位於${s.addr}`:''}。${s.desc||(s.uid?'可以線上旋轉、放大檢視，並在地圖上查看位置。':'可以在地圖上查看位置。')}`,150);
+const about=s=>cut(`${s.name}的${s.uid?' 3D 掃描':'照片'}${s.addr?`，位於${s.addr}`:''}。${plain(s.desc)||(s.uid?'可以線上旋轉、放大檢視，並在地圖上查看位置。':'可以在地圖上查看位置。')}`,150);
 
 function page(s){
   const title=`${s.name} ${what(s)}｜${NAME}`,img=cover(s),shots=s.photos||[];
@@ -61,7 +65,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h1>${esc(s.name)}</h1>
   <p class="soft">${esc(where)}</p>
   ${s.uid?`<iframe title="${esc(s.name)} 3D 模型" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${s.uid}/embed?dnt=1"></iframe>`:''}
-  ${s.desc?`<p class="text">${esc(s.desc)}</p>`:''}
+  ${s.desc?`<p class="text">${linked(s.desc)}</p>`:''}
   ${shots.map((p,i)=>`<figure>${p.yt?`<iframe title="${esc(p.cap||s.name+' 影片')}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${p.yt}${p.start?'?start='+p.start:''}"></iframe>`
     :`<img src="${esc(/^https?:/i.test(p.src)?p.src:'../../'+p.src)}" alt="${esc(s.name+(p.cap?'，'+p.cap:` 照片 ${i+1}`))}" loading="lazy"${/^https?:/i.test(p.src)?' referrerpolicy="no-referrer"':''}>`}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}</figure>`).join('\n  ')}
   <p class="go"><a href="../../#${s.uid?'m-'+s.uid:'p-'+s.key}">在掃描地圖上查看</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${s.at}">在 Google 地圖查看</a>`:''}</p>

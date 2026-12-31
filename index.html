@@ -207,6 +207,7 @@ main{position:absolute;inset:0;overflow:hidden}
 .info{flex:none;display:flex;flex-direction:column;max-height:42%;padding:12px 20px 14px}.words{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}#links{flex:none;padding-top:4px}.words:has(#desc:not([hidden]))+#links{margin-top:6px;padding-top:12px;border-top:1px solid var(--rule)}.go{display:flex;flex-wrap:wrap;gap:8px}.info p{margin:0 0 6px;white-space:pre-line}
 #links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;font-size:15px;color:var(--soft)}
 .info a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--soft);color:var(--ink);text-decoration:none;border-radius:var(--round);font-size:15px}.info a:hover{background:var(--tint)}.ph a{color:inherit;text-underline-offset:4px}
+#desc a{display:inline;padding:0;border:0;border-radius:2px;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}#desc a:hover{background:var(--tint)}
 /* 電腦版：預覽視窗左上角的「拉寬」按鈕，想改寬度就改 840px（原本 560px） */
 #widen{display:none}
 @media(min-width:1030px){
@@ -478,7 +479,11 @@ new MutationObserver(recolor).observe(document.documentElement,{attributes:true,
 
 /* ---------- 列表、篩選、圖釘 ---------- */
 let all=[],kind='',cur=null;const pins=L.layerGroup().addTo(map);
-const hits=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!kind||s.kind===kind)&&(s.name+s.addr+s.desc).toLowerCase().includes(q))};
+// 說明文字裡的 [文字](網址) 和單獨的網址會變成連結；scripts/seo.js 有同樣的一份
+const LINK=/\[([^\]\n]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)|https?:\/\/[^\s<>()「」『』（）【】，。、；！？]+/g;
+const plain=t=>String(t||'').replace(LINK,(m,a)=>a||m);
+const linked=t=>{let h='',i=0;for(const m of String(t||'').matchAll(LINK)){const u=m[2]||m[0].replace(/[.,;:!?]+$/,'');h+=esc(t.slice(i,m.index))+`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(m[1]||u)}</a>`;i=m.index+(m[2]?m[0]:u).length}return h+esc(String(t||'').slice(i))};
+const hits=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!kind||s.kind===kind)&&(s.name+s.addr+plain(s.desc)).toLowerCase().includes(q))};
 // 小圖：有 3D 模型就用 Sketchfab 的縮圖，只有照片就用第一張；讀不到就用插圖
 const pic=(s,src=s.uid?s.thumb:(s.photos.find(p=>p.cover)||s.photos[0])?.src)=>src?`<img src="${esc(src)}" alt="" loading="lazy"${/^https?:/i.test(src)&&!s.uid?' referrerpolicy="no-referrer"':''}>`:face(s.art);
 $('list').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=all.find(s=>s.id===e.target.closest('a').dataset.id);if(s.uid)s.thumb='';e.target.parentNode.innerHTML=face(s.art)}},true);
@@ -570,7 +575,7 @@ $('assets').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.pa
 $('view').addEventListener('error',e=>{const a=e.target.closest('a.extra');if(a)a.outerHTML=sorry('這張照片讀不到，可能是連結失效，或原網站不允許在其他網站顯示。',a.href,'開啟原本的連結')},true);
 function open(s,push=true){
   cur=s;$('card').hidden=false;$('name').textContent=s.name;$('where').textContent=[s.kind,s.addr,s.date.replace(/(....)(..)(..)/,'$1.$2.$3')].filter(Boolean).join('，');
-  $('desc').textContent=s.desc;$('desc').hidden=!s.desc;
+  $('desc').innerHTML=linked(s.desc);$('desc').hidden=!s.desc;
   $('view').innerHTML='';drawAssets();show(0);
   $('links').innerHTML=`<span>${s.at?s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', '):'找不到位置'}</span><span class="go"><a href="scans/${esc(s.id.replace(/^[mp]-/,''))}/">看完整介紹</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:''}</span>`;document.querySelector('.words').scrollTop=$('card').scrollTop=0;
   if(s.at)aim(s);
