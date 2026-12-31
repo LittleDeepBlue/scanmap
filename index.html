@@ -108,7 +108,7 @@ aside>*{pointer-events:auto}
 #zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}
 #zoom::backdrop{background:#101317eb}
 #stage{outline:0;position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-#stage img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);display:block;cursor:zoom-in;transition:transform .12s ease-out;-webkit-user-drag:none}
+#stage img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);display:block;cursor:zoom-in;transition:transform .12s ease-out,opacity .25s;-webkit-user-drag:none}
 #stage.big img{cursor:grab}#stage.move img{cursor:grabbing;transition:none}
 #zoom p{position:absolute;left:50%;bottom:16px;translate:-50% 0;width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 14px;background:#16191dcc;border-radius:var(--round);font-size:15px;pointer-events:none}
 #zoom button{position:absolute;top:16px;right:16px;width:46px;height:46px;padding:0;background:#16191dcc;border:1px solid #ffffff80;border-radius:var(--round);font-size:20px;line-height:1}#zoom button:hover{background:var(--navy)}
@@ -235,6 +235,11 @@ main{position:absolute;inset:0;overflow:hidden}
  #view{height:max(180px,44vh);min-height:0}.info{max-height:none;padding-bottom:0}.words{overflow:visible}
  #links{position:sticky;bottom:0;z-index:2;background:var(--bg);padding-block:8px 10px!important}
 }
+/* 圖片讀取中：縮圖是流動的淡色，大圖是轉圈；讀好後淡入 */
+.pic img,#view>a img,#stage img{opacity:0}.pic img,#view>a img{transition:opacity .25s}.pic img.ok,#view>a img.ok,#stage img.ok{opacity:1}
+.pic:has(img:not(.ok)){background:linear-gradient(100deg,var(--sea) 35%,var(--tint) 50%,var(--sea) 65%) 0 0/300% 100%;animation:flow 1.4s linear infinite}
+#view>a:has(img:not(.ok))::before,#stage:has(img:not(.ok))::before{content:"";position:absolute;inset:0;margin:auto;width:36px;height:36px;border:3px solid light-dark(#c3cdd6,#4c5866);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite,late .2s .15s backwards}
+@keyframes flow{from{background-position:100% 0}to{background-position:0 0}}@keyframes spin{to{rotate:1turn}}@keyframes late{from{opacity:0}}
 /* 淡入淡出：速度改這裡的 .18s 就好；裝置設定「減少動態效果」時會自動關閉 */
 @keyframes fade{from{opacity:0}}
 #card{transition:opacity .18s,translate .18s,display .18s allow-discrete,width .25s}   /* width 是拉寬、收回的動態 */
@@ -485,7 +490,10 @@ const plain=t=>String(t||'').replace(LINK,(m,a)=>a||m);
 const linked=t=>{let h='',i=0;for(const m of String(t||'').matchAll(LINK)){const u=m[2]||m[0].replace(/[.,;:!?]+$/,'');h+=esc(t.slice(i,m.index))+`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(m[1]||u)}</a>`;i=m.index+(m[2]?m[0]:u).length}return h+esc(String(t||'').slice(i))};
 const hits=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!kind||s.kind===kind)&&(s.name+s.addr+plain(s.desc)).toLowerCase().includes(q))};
 // 小圖：有 3D 模型就用 Sketchfab 的縮圖，只有照片就用第一張；讀不到就用插圖
-const pic=(s,src=s.uid?s.thumb:(s.photos.find(p=>p.cover)||s.photos[0])?.src)=>src?`<img src="${esc(src)}" alt="" loading="lazy"${/^https?:/i.test(src)&&!s.uid?' referrerpolicy="no-referrer"':''}>`:face(s.art);
+// 記住讀過的圖片，列表重畫時就不用再淡入一次
+const seen=new Set(),ok=src=>seen.has(src)?' class="ok"':'';
+document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'){t.classList.add('ok');seen.add(t.getAttribute('src'))}},true);
+const pic=(s,src=s.uid?s.thumb:(s.photos.find(p=>p.cover)||s.photos[0])?.src)=>src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async"${ok(src)}${/^https?:/i.test(src)&&!s.uid?' referrerpolicy="no-referrer"':''}>`:face(s.art);
 $('list').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=all.find(s=>s.id===e.target.closest('a').dataset.id);if(s.uid)s.thumb='';e.target.parentNode.innerHTML=face(s.art)}},true);
 function drawList(){
   const z=map.getSize(),b=L.latLngBounds(map.containerPointToLatLng([side(),z.y]),map.containerPointToLatLng([z.x,0])),r=hits().filter(s=>!$('inview').checked||s.at&&b.contains(s.at));
@@ -550,7 +558,7 @@ function assetsOf(s){
   const n={照片:0,影片:0},sum=t=>s.photos.filter(p=>(p.yt?'影片':'照片')===t).length;
   return[...(s.uid?[{model:true,label:'3D 模型'}]:[]),...s.photos.map(p=>{const t=p.yt?'影片':'照片',i=++n[t];return{...p,label:p.cap||`${t} ${i}`,note:`${t} ${i}／${sum(t)}${p.cap?'：'+p.cap:''}`}})];
 }
-const small=src=>`<img src="${esc(src)}" alt=""${outside(src)?' referrerpolicy="no-referrer"':''}>`;
+const small=src=>`<img src="${esc(src)}" alt="" fetchpriority="low" decoding="async"${ok(src)}${outside(src)?' referrerpolicy="no-referrer"':''}>`;
 function drawAssets(){
   const list=cur?assetsOf(cur):[],on=list.length>1,box=$('assets');
   box.hidden=!on;document.querySelector('.app').classList.toggle('has-assets',on);
@@ -566,7 +574,7 @@ function show(i){
   if(a.model&&!v.firstElementChild)v.innerHTML=blocked?still(cur):`<iframe title="${esc(cur.name)} 3D 模型" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${cur.uid}/embed?autostart=1&dnt=1"></iframe>`;
   if(v.firstElementChild)v.firstElementChild.hidden=!a.model;
   if(a.yt)v.insertAdjacentHTML('beforeend',filmBlocked?noFilm(a):`<iframe class="extra" title="${esc(cur.name+'，'+a.label)}" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${a.yt}?rel=0${a.start?'&start='+a.start:''}"></iframe>`);
-  else if(!a.model)v.insertAdjacentHTML('beforeend',`<a class="extra" target="_blank" rel="noopener" href="${esc(a.src)}" title="放大照片"><img src="${esc(a.src)}" alt="${esc(cur.name+'，'+a.label)}"${outside(a.src)?' referrerpolicy="no-referrer"':''}></a>`);
+  else if(!a.model)v.insertAdjacentHTML('beforeend',`<a class="extra" target="_blank" rel="noopener" href="${esc(a.src)}" title="放大照片"><img src="${esc(a.src)}" fetchpriority="high"${ok(a.src)} alt="${esc(cur.name+'，'+a.label)}"${outside(a.src)?' referrerpolicy="no-referrer"':''}></a>`);
   $('cap').hidden=!!a.model;$('cap').textContent=a.note||'';
   for(const b of $('assets').children)b.setAttribute('aria-current',+b.dataset.i===i);
 }
@@ -618,7 +626,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!$('guide').open&&!$('z
   });
   // 只在照片之間切換，3D 模型和影片不算；到最後一張會接回第一張
   const shots=()=>assetsOf(cur).map((a,i)=>({...a,i})).filter(a=>!a.model&&!a.yt);
-  const load=a=>{const n=new Image();if(outside(a.src))n.referrerPolicy='no-referrer';n.alt=cur.name+'，'+a.label;n.draggable=false;n.src=a.src;return n};
+  const load=a=>{const n=new Image();if(outside(a.src))n.referrerPolicy='no-referrer';n.alt=cur.name+'，'+a.label;n.draggable=false;n.onload=()=>{n.className='ok';seen.add(a.src)};if(seen.has(a.src))n.className='ok';n.src=a.src;return n};
   function put(i){
     const list=shots(),n=list.findIndex(a=>a.i===i),a=list[n];if(!a)return;
     at.clear();k=1;x=y=0;stage.className='';img=load(a);stage.replaceChildren(img);$('zoom-cap').textContent=a.note;

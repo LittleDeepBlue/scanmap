@@ -70,6 +70,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     :`<img src="${esc(/^https?:/i.test(p.src)?p.src:'../../'+p.src)}" alt="${esc(s.name+(p.cap?'，'+p.cap:` 照片 ${i+1}`))}" loading="lazy"${/^https?:/i.test(p.src)?' referrerpolicy="no-referrer"':''}>`}${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:''}</figure>`).join('\n  ')}
   <p class="go"><a href="../../#${s.uid?'m-'+s.uid:'p-'+s.key}">在掃描地圖上查看</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${s.at}">在 Google 地圖查看</a>`:''}</p>
 </main>
+<script>document.querySelectorAll('figure img').forEach(i=>{if(i.complete&&i.naturalWidth)return;i.classList.add('wait');i.onload=()=>{i.classList.replace('wait','in')};i.onerror=()=>i.classList.remove('wait')})</script>
 </body>
 </html>
 `;
