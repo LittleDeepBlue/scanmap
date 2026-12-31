@@ -204,7 +204,7 @@ main{position:absolute;inset:0;overflow:hidden}
 .ph{display:grid;justify-items:center;gap:14px;padding:16px;text-align:center}.ph svg{width:min(330px,62vw);max-height:44vh}
 .ph p{margin:0;font-size:15px}
 /* 文字太長時只捲動文字，下面的按鈕固定看得到 */
-.info{flex:none;display:flex;flex-direction:column;max-height:42%;padding:12px 20px 14px}.words{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}#links{flex:none;padding-top:4px}.words:has(#desc:not([hidden]))+#links{margin-top:6px;padding-top:12px;border-top:1px solid var(--rule)}.go{display:flex;flex-wrap:wrap;gap:8px}.info p{margin:0 0 6px;white-space:pre-line}
+.info{flex:0 1 auto;min-height:0;display:flex;flex-direction:column;max-height:42%;padding:12px 20px 14px}.words{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}#links{flex:none;padding-top:4px}.words:has(#desc:not([hidden]))+#links{margin-top:6px;padding-top:12px;border-top:1px solid var(--rule)}.go{display:flex;flex-wrap:wrap;gap:8px}.info p{margin:0 0 6px;white-space:pre-line}
 #links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;font-size:15px;color:var(--soft)}
 .info a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--soft);color:var(--ink);text-decoration:none;border-radius:var(--round);font-size:15px}.info a:hover{background:var(--tint)}.ph a{color:inherit;text-underline-offset:4px}
 #desc a{display:inline;padding:0;border:0;border-radius:2px;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}#desc a:hover{background:var(--tint)}
@@ -223,13 +223,15 @@ main{position:absolute;inset:0;overflow:hidden}
  header{order:0}aside{order:2;z-index:auto}.panel{margin-bottom:0}#give{margin:0}#list{overflow:visible}
  #hint{left:12px;right:12px;top:68px;transform:none}
  #card{position:fixed;inset:10px 10px 18px;width:auto;z-index:1000}
+ /* 手機版：不顯示座標、按鈕小一點，照片區可以再矮一些，下面的按鈕才不會被擠出去 */
+ .gps{display:none}.info .go a{min-height:36px;padding:0 12px;font-size:14px}#card #view{min-height:170px}.info{padding-bottom:12px}
  /* 手機版：預覽視窗打開時把後面遮暗，也不讓後面跟著捲動；深淺改 #16191dcc 最後兩碼 */
  #shade{display:block;position:fixed;inset:0;z-index:1000;background:#16191dcc;opacity:0;pointer-events:none;touch-action:none;transition:opacity .18s}
  #shade:has(+#card:not([hidden])){opacity:1;pointer-events:auto}
  html:has(#card:not([hidden])){overflow:hidden}
 }
 /* 螢幕很矮時（小手機、手機橫放）整個預覽視窗一起捲動，標題和按鈕固定在上下 */
-@media(max-height:640px){#links>span:first-child{display:none}.go a{padding:0 12px}}
+@media(max-height:640px){.gps{display:none}.go a{padding:0 12px}}
 @media(max-height:640px) and (max-width:1029px){
  #card{overflow:auto}#card>*{flex:none}#card>:has(#name){position:sticky;top:0;z-index:2;background:var(--bg)}
  #view{height:max(180px,44vh);min-height:0}.info{max-height:none;padding-bottom:0}.words{overflow:visible}
@@ -585,7 +587,7 @@ function open(s,push=true){
   cur=s;$('card').hidden=false;$('name').textContent=s.name;$('where').textContent=[s.kind,s.addr,s.date.replace(/(....)(..)(..)/,'$1.$2.$3')].filter(Boolean).join('，');
   $('desc').innerHTML=linked(s.desc);$('desc').hidden=!s.desc;
   $('view').innerHTML='';drawAssets();show(0);
-  $('links').innerHTML=`<span>${s.at?s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', '):'找不到位置'}</span><span class="go"><a href="scans/${esc(s.id.replace(/^[mp]-/,''))}/">看完整介紹</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:''}</span>`;document.querySelector('.words').scrollTop=$('card').scrollTop=0;
+  $('links').innerHTML=`<span${s.at&&!s.rough?' class="gps"':''}>${s.at?s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', '):'找不到位置'}</span><span class="go"><a href="scans/${esc(s.id.replace(/^[mp]-/,''))}/">單頁模式</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:''}</span>`;document.querySelector('.words').scrollTop=$('card').scrollTop=0;
   if(s.at)aim(s);
   if(push)history.replaceState(null,'','#'+s.id);
   draw();showInList();
