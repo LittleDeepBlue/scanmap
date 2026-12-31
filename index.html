@@ -224,7 +224,10 @@ main{position:absolute;inset:0;overflow:hidden}
  #hint{left:12px;right:12px;top:68px;transform:none}
  #card{position:fixed;inset:10px 10px 18px;width:auto;z-index:1000}
  /* 手機版：不顯示座標、按鈕小一點，照片區可以再矮一些，下面的按鈕才不會被擠出去 */
- .gps{display:none}.info .go a{min-height:36px;padding:0 12px;font-size:14px}#card #view{min-height:170px}.info{padding-bottom:12px}
+ .gps{display:none}.info .go a{min-height:36px;padding:0 12px;font-size:14px}#card #view{min-height:200px}.info{padding-bottom:12px}
+ /* 手機版的高度分配：文字區最多佔 36%（改這個數字就好），縮圖小一點，剩下的都給上面的大圖 */
+ @media(min-height:641px){.info{max-height:36%}}
+ #card #assets{gap:4px;padding:5px}#card #assets button{width:80px;padding:4px;font-size:13px}#card #assets .pic{height:46px;margin-bottom:2px}#card #assets .film::after{scale:.8}
  /* 手機版：預覽視窗打開時把後面遮暗，也不讓後面跟著捲動；深淺改 #16191dcc 最後兩碼 */
  #shade{display:block;position:fixed;inset:0;z-index:1000;background:#16191dcc;opacity:0;pointer-events:none;touch-action:none;transition:opacity .18s}
  #shade:has(+#card:not([hidden])){opacity:1;pointer-events:auto}
