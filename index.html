@@ -454,7 +454,7 @@ new MutationObserver(recolor).observe(document.documentElement,{attributes:true,
 let all=[],kind='',cur=null;const pins=L.layerGroup().addTo(map);
 const hits=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(s=>(!kind||s.kind===kind)&&(s.name+s.addr+s.desc).toLowerCase().includes(q))};
 // 小圖：有 3D 模型就用 Sketchfab 的縮圖，只有照片就用第一張；讀不到就用插圖
-const pic=(s,src=s.uid?s.thumb:s.photos[0]?.src)=>src?`<img src="${esc(src)}" alt="" loading="lazy"${/^https?:/i.test(src)&&!s.uid?' referrerpolicy="no-referrer"':''}>`:face(s.art);
+const pic=(s,src=s.uid?s.thumb:(s.photos.find(p=>p.cover)||s.photos[0])?.src)=>src?`<img src="${esc(src)}" alt="" loading="lazy"${/^https?:/i.test(src)&&!s.uid?' referrerpolicy="no-referrer"':''}>`:face(s.art);
 $('list').addEventListener('error',e=>{if(e.target.tagName==='IMG'){const s=all.find(s=>s.id===e.target.closest('a').dataset.id);if(s.uid)s.thumb='';e.target.parentNode.innerHTML=face(s.art)}},true);
 function drawList(){
   const z=map.getSize(),b=L.latLngBounds(map.containerPointToLatLng([side(),z.y]),map.containerPointToLatLng([z.x,0])),r=hits().filter(s=>!$('inview').checked||s.at&&b.contains(s.at));

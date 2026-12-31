@@ -9,7 +9,7 @@ const json=o=>`<script type="application/ld+json">${JSON.stringify(o).replace(/<
 const day=(d,c)=>d?d.replace(/(....)(..)(..)/,`$1${c}$2${c}$3`):'';
 const cut=(s,n)=>{const a=[...s.replace(/\s+/g,' ').trim()];return a.length>n?a.slice(0,n-1).join('')+'…':a.join('')};
 const id=s=>s.uid||s.key,link=s=>`${SITE}scans/${id(s)}/`;
-const full=u=>/^https?:/i.test(u)?u:SITE+u,cover=s=>s.img||s.thumb||(s.photos?.[0]?full(s.photos[0].src):'');
+const full=u=>/^https?:/i.test(u)?u:SITE+u,cover=s=>s.img||s.thumb||(s.photos?.[0]?full((s.photos.find(p=>p.cover)||s.photos[0]).src):'');
 const what=s=>s.uid?'3D 掃描':'照片';
 const about=s=>cut(`${s.name}的${s.uid?' 3D 掃描':'照片'}${s.addr?`，位於${s.addr}`:''}。${s.desc||(s.uid?'可以線上旋轉、放大檢視，並在地圖上查看位置。':'可以在地圖上查看位置。')}`,150);
 

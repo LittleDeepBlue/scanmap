@@ -3,6 +3,8 @@
      photos/20261108_大溪神社_石獅子.md
      photos/20261108_大溪神社_石獅子_1.webp */
 const fs=require('fs'),path=require('path'),crypto=require('crypto');
+// 網址右邊加 ◀，這張就是左側列表的縮圖；長得像的左向符號也接受
+const MARK='◀◄◁◅←⬅👈';
 const IMAGE=/\.(webp|jpe?g|png|gif|avif)$/i,SAME=30;   // 相差幾公尺內算同一個位置
 
 // YouTube 的各種網址：watch?v=、youtu.be/、shorts/、live/、embed/，也認得開始秒數
@@ -24,7 +26,8 @@ function readPhotos(dir,{readName,readText}){
     let text=fs.readFileSync(path.join(dir,names.get(base+'.md')||names.get(base+'.MD')),'utf8').replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');
     const own=text.match(/^[ \t]*名稱[ \t]*[:：][ \t]*(.+)$/m);if(own)text=text.replace(own[0],'');
     const list=[];
-    const add=(cap,to)=>{
+    const add=(cap,to,mark)=>{const n=list.length;put(cap,to);if(mark&&list.length>n)list.at(-1).cover=true};
+    const put=(cap,to)=>{
       to=to.trim().replace(/^<|>$/g,'').replace(/\s+["'].*["']$/,'');cap=cap.trim();
       if(/^https?:\/\//i.test(to)){
         const y=youtube(to);if(y)return list.push({...y,cap});
@@ -37,13 +40,15 @@ function readPhotos(dir,{readName,readText}){
     };
     // ![說明](檔名或網址)，或整行只放一個網址；[說明](網址) 只有 YouTube 才當成影片，其他留在說明文字裡
     text=text.split('\n').map(l=>{
-      l=l.replace(/(!?)\[([^\]]*)\]\(((?:[^()]|\([^()]*\))+)\)/g,(m,img,cap,to)=>{if(!img&&!youtube(to.trim()))return m;add(cap,to);return '\u0000'});
-      const bare=l.match(/^\s*(?:[-*+]\s+)?<?(https?:\/\/[^\s<>]+)>?\s*$/i);if(bare){add('',bare[1]);return '\u0000'}
+      l=l.replace(new RegExp(`(!?)\\[([^\\]]*)\\]\\(((?:[^()]|\\([^()]*\\))+)\\)(?:[ \\t\u3000]*([${MARK}])\\ufe0f?)?`,'gu'),(m,img,cap,to,mark)=>{if(!img&&!youtube(to.trim()))return m;add(cap,to,mark);return '\u0000'});
+      const bare=l.match(new RegExp(`^\\s*(?:[-*+]\\s+)?<?(https?://[^\\s<>${MARK}]+)>?\\s*(?:([${MARK}])\\ufe0f?)?\\s*$`,'iu'));if(bare){add('',bare[1],bare[2]);return '\u0000'}
       return l;
     }).filter(l=>!(l.includes('\u0000')&&!l.replace(/[\u0000\s*+-]/g,''))).join('\n').replace(/\u0000/g,'');
     // 沒有寫在 md 裡的照片，照編號接在後面；檔名較長的 md 優先，避免「石獅子」拿走「石獅子2」的照片
     const mine=files.filter(f=>IMAGE.test(f)&&f.startsWith(base)&&!mds.some(o=>o.length>base.length&&f.startsWith(o))).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
     for(const f of mine)if(!list.some(x=>x.file===f)){used.add(f);list.push({src:'photos/'+encodeURIComponent(names.get(f)),cap:''})}
+    // 縮圖只能有一張，標了好幾張就用第一張
+    const marked=list.filter(x=>x.cover);if(marked.length>1){warn.push(`${base}.md：有 ${marked.length} 張照片標了 ◀，縮圖用第一張`);marked.slice(1).forEach(x=>delete x.cover)}
     const t=readText(text);
     return{key:crypto.createHash('sha1').update(base).digest('hex').slice(0,12),base,...readName(own?own[1].trim():base),at:t?.at||null,place:t?.place||'',rough:!!t?.rough,
       desc:(t?t.desc:text).replace(/\n{3,}/g,'\n\n').trim(),photos:list.map(({file,...x})=>x)};
