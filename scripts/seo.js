@@ -1,5 +1,5 @@
 /* 產生給搜尋引擎和分享預覽用的檔案。由 update.js 在每次更新時呼叫，不用自己執行。
-   產生：sitemap.xml、sitemap.txt、每件掃描一頁 scans/<編號>/，並把掃描清單寫進首頁。
+   產生：sitemap.xml、sitemap.txt、rss.xml、每件掃描一頁 scans/<編號>/，並把掃描清單寫進首頁。
    這些檔案只會放到網站上，不會存回 GitHub，所以在檔案列表裡看不到是正常的。 */
 const fs=require('fs'),path=require('path');
 const SITE='https://littledeepblue.github.io/scanmap/',NAME='小深藍的掃描地圖',SUB='石獅子、狛犬和其他';
@@ -93,6 +93,10 @@ function build(){
   fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
   // 純文字版：一行一個網址。Search Console 讀不到 sitemap.xml 時改交這份
   fs.writeFileSync(path.join(root,'sitemap.txt'),urls.map(u=>u.match(/<loc>(.*?)<\/loc>/)[1].replace(/&amp;/g,'&')).join('\n')+'\n');
+  // RSS 版：同一批網址，可以交給 Search Console，也能用 RSS 閱讀器訂閱
+  const when=d=>new Date((d||newest)+'T00:00:00+08:00').toUTCString(),byMod=[...list].sort((a,b)=>(b.mod||'').localeCompare(a.mod||''));
+  const item=(title,loc,text,mod)=>`<item><title>${esc(title)}</title><link>${loc}</link><guid isPermaLink="true">${loc}</guid><description>${esc(text)}</description><pubDate>${when(mod)}</pubDate></item>`;
+  fs.writeFileSync(path.join(root,'rss.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${NAME}</title>\n<link>${SITE}</link>\n<description>${SUB}</description>\n<language>zh-Hant-TW</language>\n<lastBuildDate>${when(newest)}</lastBuildDate>\n<atom:link href="${SITE}rss.xml" rel="self" type="application/rss+xml"/>\n${[item(NAME,SITE,SUB,newest),...byMod.map(s=>item(s.name,link(s),about(s),s.mod))].join('\n')}\n</channel>\n</rss>\n`);
   return urls.length;
 }
 module.exports={build};
