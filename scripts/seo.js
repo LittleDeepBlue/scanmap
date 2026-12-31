@@ -1,5 +1,5 @@
 /* 產生給搜尋引擎和分享預覽用的檔案。由 update.js 在每次更新時呼叫，不用自己執行。
-   產生：sitemap.xml、每件掃描一頁 scans/<編號>/，並把掃描清單寫進首頁。
+   產生：sitemap.xml、sitemap.txt、每件掃描一頁 scans/<編號>/，並把掃描清單寫進首頁。
    這些檔案只會放到網站上，不會存回 GitHub，所以在檔案列表裡看不到是正常的。 */
 const fs=require('fs'),path=require('path');
 const SITE='https://littledeepblue.github.io/scanmap/',NAME='小深藍的掃描地圖',SUB='石獅子、狛犬和其他';
@@ -91,6 +91,8 @@ function build(){
   const urls=[url(SITE,newest)];
   for(const s of list)urls.push(url(link(s),s.mod,cover(s)));
   fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
+  // 純文字版：一行一個網址。Search Console 讀不到 sitemap.xml 時改交這份
+  fs.writeFileSync(path.join(root,'sitemap.txt'),urls.map(u=>u.match(/<loc>(.*?)<\/loc>/)[1].replace(/&amp;/g,'&')).join('\n')+'\n');
   return urls.length;
 }
 module.exports={build};
