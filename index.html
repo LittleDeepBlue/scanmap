@@ -104,6 +104,15 @@ aside>*{pointer-events:auto}
 #guide{width:min(680px,calc(100vw - 24px));max-width:none;max-height:min(760px,calc(100dvh - 24px));padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--soft);border-radius:var(--round);box-shadow:var(--lift);overflow:hidden}
 #guide[open]{display:flex;flex-direction:column}
 #guide::backdrop{background:#16191d99}
+/* 照片燈箱：滾輪放大縮小、拖曳移動 */
+#zoom{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden}
+#zoom::backdrop{background:#101317eb}
+#stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);display:block;cursor:zoom-in;transition:transform .12s ease-out;-webkit-user-drag:none}
+#stage.big img{cursor:grab}#stage.move img{cursor:grabbing;transition:none}
+#zoom p{position:absolute;left:50%;bottom:16px;translate:-50% 0;width:max-content;max-width:calc(100% - 32px);margin:0;padding:8px 14px;background:#16191dcc;border-radius:var(--round);font-size:15px;pointer-events:none}
+#zoom button{position:absolute;top:16px;right:16px;width:46px;height:46px;padding:0;background:#16191dcc;border:1px solid #ffffff80;border-radius:var(--round);font-size:20px;line-height:1}#zoom button:hover{background:var(--navy)}
+#zoom button:focus-visible{outline-color:#fff}
 #guide .bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;border-bottom:1px solid var(--rule)}
 #guide .bar button{width:44px;height:44px;background:none;border:0;font-size:20px;line-height:1}#guide .bar button:hover{background:var(--panel)}
 #guide .text{overflow:auto;padding:20px 24px 28px;line-height:1.75}
@@ -217,10 +226,10 @@ main{position:absolute;inset:0;overflow:hidden}
 @starting-style{#card:not([hidden]){opacity:0;translate:0 6px}}
 #view>*,#assets{animation:fade .2s}
 #tip{animation:fade .1s}
-#guide{opacity:0;translate:0 8px;transition:opacity .18s,translate .18s,display .18s allow-discrete,overlay .18s allow-discrete}
-#guide::backdrop{opacity:0;transition:opacity .18s,display .18s allow-discrete,overlay .18s allow-discrete}
-#guide[open]{opacity:1;translate:0 0}#guide[open]::backdrop{opacity:1}
-@starting-style{#guide[open]{opacity:0;translate:0 8px}#guide[open]::backdrop{opacity:0}}
+#guide,#zoom{opacity:0;transition:opacity .18s,translate .18s,display .18s allow-discrete,overlay .18s allow-discrete}#guide{translate:0 8px}
+#guide::backdrop,#zoom::backdrop{opacity:0;transition:opacity .18s,display .18s allow-discrete,overlay .18s allow-discrete}
+#guide[open],#zoom[open]{opacity:1;translate:0 0}#guide[open]::backdrop,#zoom[open]::backdrop{opacity:1}
+@starting-style{#guide[open]{opacity:0;translate:0 8px}#zoom[open]{opacity:0}#guide[open]::backdrop,#zoom[open]::backdrop{opacity:0}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 /* 素材列表：電腦版在預覽視窗左側直排，平板和手機在預覽視窗裡橫排 */
 #assets{display:flex;gap:6px;padding:6px;background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--soft) transparent}
@@ -239,7 +248,7 @@ main{position:absolute;inset:0;overflow:hidden}
 }
 #assets .film{position:relative}#assets .film::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:#16191dcc}
 #assets .film::before{content:'';position:absolute;z-index:1;left:calc(50% - 4px);top:calc(50% - 6px);border:6px solid transparent;border-left:10px solid #fff;border-right:0}
-#view>a{position:absolute;inset:0;display:block}
+#view>a{position:absolute;inset:0;display:block;cursor:zoom-in}
 #view>a img{width:100%;height:100%;object-fit:contain;display:block}
 #view>.ph{position:relative}
 #cap{color:var(--soft);font-size:15px}
@@ -254,6 +263,7 @@ main{position:absolute;inset:0;overflow:hidden}
 </main>
 </div>
 
+<dialog id="zoom" aria-label="放大照片"><div id="stage"></div><p id="zoom-cap"></p><button type="button" aria-label="關閉">✕</button></dialog>
 <dialog id="guide" aria-labelledby="guide-title">
   <div class="bar"><h2 id="guide-title">投稿說明</h2><button type="button" aria-label="關閉">✕</button></div>
   <div class="text">
@@ -535,7 +545,7 @@ function show(i){
   if(a.model&&!v.firstElementChild)v.innerHTML=blocked?still(cur):`<iframe title="${esc(cur.name)} 3D 模型" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${cur.uid}/embed?autostart=1&dnt=1"></iframe>`;
   if(v.firstElementChild)v.firstElementChild.hidden=!a.model;
   if(a.yt)v.insertAdjacentHTML('beforeend',filmBlocked?noFilm(a):`<iframe class="extra" title="${esc(cur.name+'，'+a.label)}" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${a.yt}?rel=0${a.start?'&start='+a.start:''}"></iframe>`);
-  else if(!a.model)v.insertAdjacentHTML('beforeend',`<a class="extra" target="_blank" rel="noopener" href="${esc(a.src)}" title="開啟原圖"><img src="${esc(a.src)}" alt="${esc(cur.name+'，'+a.label)}"${outside(a.src)?' referrerpolicy="no-referrer"':''}></a>`);
+  else if(!a.model)v.insertAdjacentHTML('beforeend',`<a class="extra" target="_blank" rel="noopener" href="${esc(a.src)}" title="放大照片"><img src="${esc(a.src)}" alt="${esc(cur.name+'，'+a.label)}"${outside(a.src)?' referrerpolicy="no-referrer"':''}></a>`);
   $('cap').hidden=!!a.model;$('cap').textContent=a.note||'';
   for(const b of $('assets').children)b.setAttribute('aria-current',+b.dataset.i===i);
 }
@@ -569,7 +579,37 @@ $('widen').onclick=e=>{
   b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',t);b.title=t;
 };
 $('card').addEventListener('transitionend',e=>{if(e.target===$('card')&&e.propertyName==='width'&&cur?.at)aim(cur)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!$('guide').open)shut()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!$('guide').open&&!$('zoom').open)shut()});
+/* 照片燈箱：滾輪或雙指縮放、拖曳移動、點兩下切換大小；按 ✕、Esc 或照片外面關閉 */
+{
+  const box=$('zoom'),stage=$('stage'),MAX=8,at=new Map();let k=1,x=0,y=0,img,from=null;
+  const draw=()=>{
+    const lim=(v,size,room)=>{const m=Math.max(0,(size*k-room)/2);return Math.min(m,Math.max(-m,v))};
+    x=lim(x,img.offsetWidth,stage.clientWidth);y=lim(y,img.offsetHeight,stage.clientHeight);
+    img.style.transform=`translate(${x}px,${y}px) scale(${k})`;stage.classList.toggle('big',k>1);
+  };
+  // 以游標或手指的位置為中心縮放
+  const to=(n,cx=innerWidth/2,cy=innerHeight/2)=>{n=Math.min(MAX,Math.max(1,n));cx-=innerWidth/2;cy-=innerHeight/2;x=cx-(cx-x)*n/k;y=cy-(cy-y)*n/k;k=n;draw()};
+  $('view').addEventListener('click',e=>{
+    const a=e.target.closest('a.extra');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;   // Ctrl 加點擊仍在新分頁開原圖
+    e.preventDefault();img=a.querySelector('img').cloneNode();img.draggable=false;k=1;x=y=0;stage.className='';stage.replaceChildren(img);
+    $('zoom-cap').textContent=$('cap').textContent;box.showModal();
+  });
+  stage.addEventListener('wheel',e=>{e.preventDefault();to(k*Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey?.01:.002)),e.clientX,e.clientY)},{passive:false});
+  stage.ondblclick=e=>to(k>1?1:2.5,e.clientX,e.clientY);
+  const mid=()=>{const p=[...at.values()],n=p.length;return{x:p.reduce((s,q)=>s+q.x,0)/n,y:p.reduce((s,q)=>s+q.y,0)/n,d:n>1?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0}};
+  stage.onpointerdown=e=>{if(e.button)return;if(!at.size)from={x:e.clientX,y:e.clientY,out:e.target!==img,moved:false};at.set(e.pointerId,{x:e.clientX,y:e.clientY});stage.setPointerCapture(e.pointerId);if(at.size>1)from.moved=true};
+  stage.onpointermove=e=>{
+    if(!at.has(e.pointerId))return;const a=mid();at.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=mid();
+    if(Math.hypot(e.clientX-from.x,e.clientY-from.y)>4)from.moved=true;if(!from.moved)return;
+    stage.classList.add('move');x+=b.x-a.x;y+=b.y-a.y;if(a.d&&b.d)to(k*b.d/a.d,b.x,b.y);else draw();
+  };
+  stage.onpointerup=stage.onpointercancel=e=>{if(!at.delete(e.pointerId)||at.size)return;stage.classList.remove('move');if(e.type==='pointerup'&&from.out&&!from.moved)box.close()};
+  box.querySelector('button').onclick=()=>box.close();
+  box.onclose=()=>at.clear();
+  box.onkeydown=e=>{const s={'+':1.4,'=':1.4,'-':1/1.4}[e.key];if(s)to(k*s)};
+  addEventListener('resize',()=>{if(box.open)draw()});
+}
 $('give').onclick=()=>{if(!$('shoot').firstChild)$('shoot').innerHTML=shootArt();$('guide').showModal()};
 /* 拍攝示意圖：四格，雕像沿用上面的插圖 */
 function shootArt(){
