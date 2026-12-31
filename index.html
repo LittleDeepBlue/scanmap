@@ -203,7 +203,8 @@ main{position:absolute;inset:0;overflow:hidden}
 #view iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .ph{display:grid;justify-items:center;gap:14px;padding:16px;text-align:center}.ph svg{width:min(330px,62vw);max-height:44vh}
 .ph p{margin:0;font-size:15px}
-.info{padding:12px 20px 14px;max-height:34%;overflow:auto}.info p{margin:0 0 6px;white-space:pre-line}
+/* 文字太長時只捲動文字，下面的按鈕固定看得到 */
+.info{flex:none;display:flex;flex-direction:column;max-height:42%;padding:12px 20px 14px}.words{flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--soft) transparent}#links{flex:none;padding-top:4px}.words:has(#desc:not([hidden]))+#links{margin-top:6px;padding-top:12px;border-top:1px solid var(--rule)}.go{display:flex;flex-wrap:wrap;gap:8px}.info p{margin:0 0 6px;white-space:pre-line}
 #links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;font-size:15px;color:var(--soft)}
 .info a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--soft);color:var(--ink);text-decoration:none;border-radius:var(--round);font-size:15px}.info a:hover{background:var(--tint)}.ph a{color:inherit;text-underline-offset:4px}
 /* 電腦版：預覽視窗左上角的「拉寬」按鈕，想改寬度就改 840px（原本 560px） */
@@ -225,6 +226,13 @@ main{position:absolute;inset:0;overflow:hidden}
  #shade{display:block;position:fixed;inset:0;z-index:1000;background:#16191dcc;opacity:0;pointer-events:none;touch-action:none;transition:opacity .18s}
  #shade:has(+#card:not([hidden])){opacity:1;pointer-events:auto}
  html:has(#card:not([hidden])){overflow:hidden}
+}
+/* 螢幕很矮時（小手機、手機橫放）整個預覽視窗一起捲動，標題和按鈕固定在上下 */
+@media(max-height:640px){#links>span:first-child{display:none}.go a{padding:0 12px}}
+@media(max-height:640px) and (max-width:1029px){
+ #card{overflow:auto}#card>*{flex:none}#card>:has(#name){position:sticky;top:0;z-index:2;background:var(--bg)}
+ #view{height:max(180px,44vh);min-height:0}.info{max-height:none;padding-bottom:0}.words{overflow:visible}
+ #links{position:sticky;bottom:0;z-index:2;background:var(--bg);padding-block:8px 10px!important}
 }
 /* 淡入淡出：速度改這裡的 .18s 就好；裝置設定「減少動態效果」時會自動關閉 */
 @keyframes fade{from{opacity:0}}
@@ -266,7 +274,7 @@ main{position:absolute;inset:0;overflow:hidden}
     <div class="top"><div><h2 id="name"></h2><p id="where"></p></div><button id="close" aria-label="關閉">✕</button></div>
     <div id="view"></div>
     <div id="assets" role="group" aria-label="這個地點的 3D 模型和照片" hidden></div>
-    <div class="info"><p id="cap"></p><p id="desc"></p><span id="links"></span></div>
+    <div class="info"><div class="words"><p id="cap"></p><p id="desc"></p></div><span id="links"></span></div>
   </section>
 </main>
 </div>
@@ -564,7 +572,7 @@ function open(s,push=true){
   cur=s;$('card').hidden=false;$('name').textContent=s.name;$('where').textContent=[s.kind,s.addr,s.date.replace(/(....)(..)(..)/,'$1.$2.$3')].filter(Boolean).join('，');
   $('desc').textContent=s.desc;$('desc').hidden=!s.desc;
   $('view').innerHTML='';drawAssets();show(0);
-  $('links').innerHTML=s.at?`<span>${s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', ')}</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:'找不到位置';
+  $('links').innerHTML=`<span>${s.at?s.rough?'概略位置，待確認':s.at.map(n=>n.toFixed(4)).join(', '):'找不到位置'}</span><span class="go"><a href="scans/${esc(s.id.replace(/^[mp]-/,''))}/">看完整介紹</a>${s.at?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.at}">在 Google 地圖查看</a>`:''}</span>`;document.querySelector('.words').scrollTop=$('card').scrollTop=0;
   if(s.at)aim(s);
   if(push)history.replaceState(null,'','#'+s.id);
   draw();showInList();
