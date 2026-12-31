@@ -46,7 +46,7 @@ const TW='台北市 新北市 桃園市 台中市 台南市 高雄市 基隆市 
 const tai=s=>s.replace(/臺/g,'台');
 // 地圖服務傳回的地名有時夾雜簡體字或日文漢字，統一換成正體字。兩個字一組：前面是原字，後面是正體字，遇到新的字加在最後面就好
 const SWAP=new Map('县縣県縣东東广廣広廣岛島冈岡爱愛静靜长長叶葉冲沖绳繩縄繩鸟鳥马馬龙龍竜龍儿兒宫宮关關関關泷瀧滝瀧桥橋仓倉徳德贺賀库庫户戶戸戶樱櫻桜櫻条條丰豐豊豐门門见見镰鎌滨濱浜濱泽澤沢澤国國区區乡鄉郷鄉镇鎮鎭鎮芦蘆带帶帯帶气氣気氣湾灣万萬峡峽塩鹽盐鹽会會旧舊稲稻荣榮栄榮恵惠斎齋斋齋须須饭飯铃鈴锦錦钟鐘银銀铁鐵鉄鐵陆陸阳陽阴陰际際隐隱总總総總纪紀绫綾网網罗羅涩澀渋澀浅淺渊淵温溫满滿満滿滩灘泻潟枥栃歧岐师師币幣参參双雙坛壇壱壹声聲寿壽対對専專巻卷庁廳応應拝拜拡擴覇霸横橫歩步毎每涌湧瀬瀨濑瀨焼燒烧燒狭狹狮獅瑶瑤画畫砺礪礼禮蔵藏薬藥药藥蛍螢覚覺読讀軽輕轻輕辺邊边邊逻邏遥遙郑鄭釈釋険險霊靈頼賴赖賴顔顏駅驛驹駒鹤鶴鹰鷹麦麥黒黑齐齊'.match(/../gu).map(p=>[...p]));
-const trad=s=>[...s].map(c=>SWAP.get(c)||c).join('');
+const trad=s=>[...s].map(c=>SWAP.get(c)||c).join('').replace(/([^\/;]+)\s*[\/;]\s*\1/g,'$1');   // 最後面：「兵庫縣/兵庫縣神戶市」這種重複的只留一次
 // 把地址拆成縣市、鄉鎮市區、路、門牌；郵遞區號、里、鄰對查詢沒有幫助，先拿掉
 function splitAddr(raw){
   let s=tai(raw.normalize('NFKC')).replace(/\s+/g,'').replace(/^(台灣|日本)[,、]?/,'').replace(/^〒?\d{3}(-?\d{2,4})?(?=\D)/,'').replace(/^(台灣|日本)/,'');
@@ -87,7 +87,7 @@ async function toGps(q,title=''){
 const AREA=['city_district','district','suburb','town','city','municipality','village','county'];
 const districtOf=a=>AREA.map(k=>tai(a[k]||'')).find(v=>/^.{1,3}[鄉鎮市區]$/.test(v)&&!TW.includes(v)&&!/社區|園區/.test(v));
 async function toAddr([lat,lon]){
-  const look=async zoom=>(await ask('reverse',{lat,lon,zoom})).address||{};
+  const look=async zoom=>Object.fromEntries(Object.entries((await ask('reverse',{lat,lon,zoom})).address||{}).map(([k,v])=>[k,String(v).split(/[\/;]/)[0].trim()]));   // 有時一個欄位給兩種寫法，例如「兵庫県/兵庫縣」，只取第一種
   let a=await look(14);
   if(a.country_code==='tw'){
     const county=x=>Object.values(x).map(v=>tai(String(v))).find(v=>TW.includes(v));
