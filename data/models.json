@@ -818,6 +818,30 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "",
+  "key": "28a0e0000fc6",
+  "name": "石門水庫 吉祥物",
+  "date": "20221211",
+  "at": [
+   24.811425867580514,
+   121.24709913533458
+  ],
+  "addr": "桃園市大溪區",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "",
+  "img": "",
+  "photos": [
+   {
+    "src": "photos/20221211_%E7%9F%B3%E9%96%80%E6%B0%B4%E5%BA%AB_%E5%90%89%E7%A5%A5%E7%89%A9_1.webp",
+    "cap": ""
+   }
+  ],
+  "mod": "2027-01-02"
+ },
+ {
   "uid": "eeb4789b0b424b98a4dc1d4a276d44eb",
   "name": "坪林觀音台 觀音像(點雲)",
   "date": "20221122",
@@ -852,6 +876,30 @@
   "mod": "2026-12-24"
  },
  {
+  "uid": "",
+  "key": "557411165f07",
+  "name": "內埤南海觀音寺",
+  "date": "20221008",
+  "at": [
+   24.575875300321087,
+   121.86928580803468
+  ],
+  "addr": "宜蘭縣蘇澳鎮",
+  "rough": false,
+  "desc": "原本稱為「南方澳觀海寺」，為藍色底座背板配上全白觀音像，後被更改為「內埤南海觀音寺」，並改為較為鮮豔濃厚的色彩配置。",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "",
+  "img": "",
+  "photos": [
+   {
+    "src": "photos/20221008_%E5%85%A7%E5%9F%A4%E5%8D%97%E6%B5%B7%E8%A7%80%E9%9F%B3%E5%AF%BA_1.webp",
+    "cap": ""
+   }
+  ],
+  "mod": "2027-01-02"
+ },
+ {
   "uid": "740bedb6dd2c4ffd836baf57a852e0c8",
   "name": "羅東神社 狛犬",
   "date": "20221002",
@@ -867,6 +915,30 @@
   "thumb": "https://media.sketchfab.com/models/740bedb6dd2c4ffd836baf57a852e0c8/thumbnails/021ba7e6d5214561b335e6be6dec2832/fb201a12d7a04b7daadff11a8b6a1416.jpeg",
   "img": "https://media.sketchfab.com/models/740bedb6dd2c4ffd836baf57a852e0c8/thumbnails/021ba7e6d5214561b335e6be6dec2832/588d4649d97c44eca75220cbfbed7cee.jpeg",
   "mod": "2026-12-25"
+ },
+ {
+  "uid": "",
+  "key": "843ef158bdf5",
+  "name": "羅東福德廟",
+  "date": "20221002",
+  "at": [
+   24.676217883516248,
+   121.76824773348459
+  ],
+  "addr": "宜蘭縣羅東鎮",
+  "rough": false,
+  "desc": "",
+  "kind": "其他",
+  "art": "其他",
+  "thumb": "",
+  "img": "",
+  "photos": [
+   {
+    "src": "photos/20221002_%E7%BE%85%E6%9D%B1%E7%A6%8F%E5%BE%B7%E5%BB%9F_1.webp",
+    "cap": ""
+   }
+  ],
+  "mod": "2027-01-02"
  },
  {
   "uid": "83686926824543879512c1501118fdba",
