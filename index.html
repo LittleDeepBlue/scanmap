@@ -117,6 +117,7 @@ aside>*{pointer-events:auto}
 #zoom .turn{top:50%;translate:0 -50%;height:64px;display:grid;place-items:center}#zoom .turn[data-d="-1"]{right:auto;left:16px}
 #stage p{position:static;translate:none;background:none}
 #guide .bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;border-bottom:1px solid var(--rule)}
+#guide .bar .own{margin-left:auto;margin-right:8px;color:var(--soft);font-size:15px}
 #guide .bar button{width:44px;height:44px;background:none;border:0;font-size:20px;line-height:1}#guide .bar button:hover{background:var(--panel)}
 #guide .text{overflow:auto;padding:20px 24px 28px;line-height:1.75}
 #guide h3{margin:24px 0 4px;font-size:19px;font-weight:400}#guide p{margin:0 0 8px}#guide ul{margin:0;padding-left:1.3em}#guide li{margin:2px 0}#guide a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere}
@@ -309,7 +310,7 @@ body.has-news .app{flex:1 0 0;height:auto;min-height:0}
 
 <dialog id="zoom" aria-label="放大照片"><div id="stage" tabindex="-1" autofocus></div><p id="zoom-cap" aria-live="polite"></p><button type="button" class="turn" data-d="-1" aria-label="上一張"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg></button><button type="button" class="turn" data-d="1" aria-label="下一張"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m2 2 8 8-8 8"/></svg></button><button type="button" class="end" aria-label="關閉">✕</button></dialog>
 <dialog id="guide" aria-labelledby="guide-title">
-  <div class="bar"><h2 id="guide-title">投稿說明</h2><button type="button" aria-label="關閉">✕</button></div>
+  <div class="bar"><h2 id="guide-title">投稿說明</h2><a class="own" href="submit/">獨立頁面</a><button type="button" aria-label="關閉">✕</button></div>
   <div class="text">
     <p>歡迎提供相關圖資。我會協助照片後製整理或製作成 3D 模型，再放到地圖上。<br>（目前僅支援台灣及日本圖資。）</p>
     <h3>可以提供什麼資料</h3>
@@ -704,7 +705,13 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!$('guide').open&&!$('z
   addEventListener('keydown',e=>{if(!box.open||e.ctrlKey||e.metaKey||e.altKey)return;const s={'+':1.4,'=':1.4,'-':1/1.4}[e.key],d={ArrowLeft:-1,ArrowRight:1}[e.key];if(s)to(k*s);if(d){e.preventDefault();turn(d)}});
   addEventListener('resize',()=>{if(box.open)draw()});
 }
-$('give').onclick=()=>{if(!$('shoot').firstChild)$('shoot').innerHTML=shootArt();$('guide').showModal()};
+/* 投稿燈箱有自己的網址 #submit：可以直接分享，瀏覽器的上一頁會關閉燈箱；另有獨立頁面 submit/（seo.js 產生） */
+const showGuide=()=>{if(!$('shoot').firstChild)$('shoot').innerHTML=shootArt();if(!$('guide').open)$('guide').showModal()};
+const syncGuide=()=>{if(location.hash==='#submit')showGuide();else if($('guide').open)$('guide').close()};
+$('give').onclick=()=>{history.pushState(null,'','#submit');showGuide()};
+$('guide').addEventListener('close',()=>{if(location.hash==='#submit')history.replaceState(null,'','#'+(cur?cur.id:''))});
+addEventListener('popstate',syncGuide);addEventListener('hashchange',syncGuide);
+queueMicrotask(syncGuide);
 /* 拍攝示意圖：四格，雕像沿用上面的插圖 */
 function shootArt(){
   // 相機：鏡頭朝右，turn 是轉向的角度

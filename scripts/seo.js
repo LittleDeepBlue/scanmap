@@ -17,14 +17,7 @@ const full=u=>/^https?:/i.test(u)?u:SITE+u,cover=s=>s.img||s.thumb||(s.photos?.[
 const what=s=>s.uid?'3D 掃描':'照片';
 const about=s=>cut(`${s.name}的${s.uid?' 3D 掃描':'照片'}${s.addr?`，位於${s.addr}`:''}。${plain(s.desc)||(s.uid?'可以線上旋轉、放大檢視，並在地圖上查看位置。':'可以在地圖上查看位置。')}`,150);
 
-function page(s){
-  const title=`${s.name} ${what(s)}｜${NAME}`,img=cover(s),shots=s.photos||[];
-  const where=[s.kind,s.addr,day(s.date,'.')].filter(Boolean).join('，');
-  const ld={'@context':'https://schema.org','@type':s.uid?'3DModel':'CreativeWork',name:s.name,description:about(s),url:link(s),...(s.uid?{embedUrl:`https://sketchfab.com/models/${s.uid}/embed`,sameAs:`https://sketchfab.com/3d-models/${s.uid}`}:{}),
-    ...(shots.some(p=>!p.yt)?{image:shots.filter(p=>!p.yt).map(p=>full(p.src))}:{}),
-    ...(img?{thumbnailUrl:img}:{}),...(s.date?{dateCreated:day(s.date,'-')}:{}),inLanguage:'zh-Hant-TW',creator:{'@type':'Person',name:'小深藍',url:'https://sketchfab.com/littledeepblue'},isPartOf:{'@type':'WebSite',name:NAME,url:SITE},
-    ...(s.at?{contentLocation:{'@type':'Place',...(s.addr?{name:s.addr}:{}),geo:{'@type':'GeoCoordinates',latitude:s.at[0],longitude:s.at[1]}}}:{})};
-  return `<!DOCTYPE html>
+const HEAD=`<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
@@ -36,7 +29,64 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-P7KCQ748');</script>
 <!-- End Google Tag Manager -->
 <script>try{const t=localStorage.getItem('scanmap-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>${esc(title)}</title>
+`;
+
+// 投稿說明的獨立頁面 submit/：內容和示意圖直接取自首頁的投稿燈箱，改首頁那一份就好
+function submitPage(h){
+  const pick=(re,what)=>{const m=h.match(re);if(!m)throw new Error('首頁找不到'+what);return m[0]};
+  const text=pick(/<dialog id="guide"[\s\S]*?<\/dialog>/,'投稿燈箱').match(/<div class="text">[\s\S]*<\/div>(?=\s*<\/dialog>)/)[0];
+  const code=pick(/const LT=[\s\S]*?const body=[\s\S]*?<\/svg>`;/,'雕像插圖')+pick(/function shootArt\(\)\{[\s\S]*?\n\}/,'拍攝示意圖');
+  const art=new Function(code+';return shootArt()')();
+  const css=h.split('\n').filter(l=>/^(#guide (\.text|h3|a)|#shoot)/.test(l)).join('\n');
+  const url=SITE+'submit/',title=`投稿說明｜${NAME}`,about='提供台灣和日本的石獅子、狛犬和其他雕像照片：需要什麼資料、怎麼拍、怎麼投稿。';
+  return `${HEAD}<title>${title}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="${about}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${about}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iansui&display=swap">
+<link rel="stylesheet" href="../page.css">
+<style>
+:root{--round:5px;--font:Iansui,"PingFang TC","Microsoft JhengHei",sans-serif}
+${css}
+#guide .text{white-space:normal;overflow:visible;padding:0;margin-top:12px}
+h2,h3{font-weight:400}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P7KCQ748"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header><a href="../"><img src="../favicon.svg" alt="" width="40" height="40">${SUB}</a></header>
+<main id="guide">
+  <h1>投稿說明</h1>
+  ${text.replace('<div id="shoot"></div>',()=>`<div id="shoot">${art}</div>`)}
+  <p class="go"><a href="../">回到掃描地圖</a></p>
+</main>
+</body>
+</html>
+`;
+}
+
+function page(s){
+  const title=`${s.name} ${what(s)}｜${NAME}`,img=cover(s),shots=s.photos||[];
+  const where=[s.kind,s.addr,day(s.date,'.')].filter(Boolean).join('，');
+  const ld={'@context':'https://schema.org','@type':s.uid?'3DModel':'CreativeWork',name:s.name,description:about(s),url:link(s),...(s.uid?{embedUrl:`https://sketchfab.com/models/${s.uid}/embed`,sameAs:`https://sketchfab.com/3d-models/${s.uid}`}:{}),
+    ...(shots.some(p=>!p.yt)?{image:shots.filter(p=>!p.yt).map(p=>full(p.src))}:{}),
+    ...(img?{thumbnailUrl:img}:{}),...(s.date?{dateCreated:day(s.date,'-')}:{}),inLanguage:'zh-Hant-TW',creator:{'@type':'Person',name:'小深藍',url:'https://sketchfab.com/littledeepblue'},isPartOf:{'@type':'WebSite',name:NAME,url:SITE},
+    ...(s.at?{contentLocation:{'@type':'Place',...(s.addr?{name:s.addr}:{}),geo:{'@type':'GeoCoordinates',latitude:s.at[0],longitude:s.at[1]}}}:{})};
+  return `${HEAD}<title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(about(s))}">
 <link rel="canonical" href="${link(s)}">
@@ -91,9 +141,11 @@ function build(){
   fs.writeFileSync(file,h);
 
   // sitemap：首頁和每件掃描
+  fs.mkdirSync(path.join(root,'submit'),{recursive:true});fs.writeFileSync(path.join(root,'submit','index.html'),submitPage(h));
+
   const newest=list.map(s=>s.mod||'').sort().at(-1);
   const url=(loc,mod,img)=>`<url><loc>${loc}</loc>${mod?`<lastmod>${mod}</lastmod>`:''}${img?`<image:image><image:loc>${esc(img)}</image:loc></image:image>`:''}</url>`;
-  const urls=[url(SITE,newest)];
+  const urls=[url(SITE,newest),url(SITE+'submit/')];
   for(const s of list)urls.push(url(link(s),s.mod,cover(s)));
   fs.writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`);
   // 純文字版：一行一個網址。Search Console 讀不到 sitemap.xml 時改交這份
