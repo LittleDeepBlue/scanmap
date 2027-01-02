@@ -59,6 +59,7 @@ header,#q,.kinds,.panel,.jump{background:var(--bg);border:1px solid var(--soft);
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P7KCQ748"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="news" role="region" aria-label="公告" hidden><b>公告</b><div id="news-view"><div id="news-track"></div></div><button type="button" id="news-close" aria-label="關閉公告">✕</button></div>
 <div class="app">
 
 <style>
@@ -217,6 +218,22 @@ main{position:absolute;inset:0;overflow:hidden}
   #widen:hover{background:var(--panel)}
   #card.wide #widen svg{transform:rotate(180deg)}
 }
+/* 公告列：內容在 notice.txt；太長才會跑 */
+body.has-news{display:flex;flex-direction:column}
+body.has-news .app{flex:1 0 0;height:auto;min-height:0}
+@media(max-width:760px){body.has-news .app{flex:1 0 auto}}
+#news{flex:none;display:flex;align-items:center;gap:10px;height:36px;padding-left:12px;background:#596e8b;color:#fff;font-size:15px}
+#news[hidden]{display:none}
+#news b{flex:none;font-weight:400;border:1px solid #fff9;border-radius:var(--round);padding:0 6px;font-size:13px}
+#news-view{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+#news-track{display:inline-flex}
+#news-track a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#news.run #news-track{animation:news var(--time) linear infinite}
+#news.run #news-track>span{padding-right:64px}
+#news:hover #news-track,#news:focus-within #news-track{animation-play-state:paused}
+@keyframes news{to{transform:translateX(-50%)}}
+#news-close{flex:none;width:40px;height:36px;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#news-view{overflow-x:auto}}
 @media(max-width:760px){
  .app{height:auto;min-height:100%;display:flex;flex-direction:column;padding:12px;background:var(--sea)}
  main{position:relative;inset:auto;height:52vh;flex:none;order:1;border:1px solid var(--soft);border-radius:var(--round)}
@@ -384,6 +401,35 @@ const area=L.latLngBounds([[14,92],[51,160]]);
 const fitMin=()=>map.setMinZoom(map.getBoundsZoom(area,true));fitMin();map.on('resize',fitMin);
 fit(taiwan,{animate:false});   // 開啟網站時的預設範圍；想改回全圖就把 taiwan 換成 home
 map.setMaxBounds([[14,92],[51,160]]);   // 可拖曳的範圍；要放在上一行之後，否則寬螢幕開啟時會蓋掉預設範圍
+
+/* 公告：讀 notice.txt，一行一則；# 開頭是註解；連結寫成 [文字](https://網址) */
+(async()=>{
+  let lines=[];
+  try{const r=await fetch('notice.txt',{cache:'no-cache'});if(r.ok)lines=(await r.text()).split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'))}catch(e){}
+  const key=lines.join('\n');
+  try{if(localStorage.getItem('scanmap-notice')===key)return}catch(e){}
+  if(!key)return;
+  const news=$('news'),view=$('news-view'),track=$('news-track'),text=document.createElement('span');
+  lines.forEach((line,n)=>{
+    if(n)text.append('　◆　');
+    line.split(/(\[[^\]]+\]\(https?:\/\/[^\s)]+\))/).forEach(part=>{
+      const m=part.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      if(!m)return text.append(part);
+      const a=Object.assign(document.createElement('a'),{href:m[2],textContent:m[1],target:'_blank',rel:'noopener'});text.append(a);
+    });
+  });
+  const resize=()=>{map.invalidateSize({pan:false});if(!location.hash)fit(taiwan,{animate:false})};
+  const measure=()=>{
+    news.classList.remove('run');track.replaceChildren(text);
+    if(calm||text.scrollWidth<=view.clientWidth)return;
+    const copy=text.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('a').forEach(a=>a.tabIndex=-1);
+    track.append(copy);news.classList.add('run');
+    news.style.setProperty('--time',text.offsetWidth/60+'s');   // 60 是每秒移動的像素，越大越快
+  };
+  news.hidden=false;document.body.classList.add('has-news');track.append(text);resize();
+  await document.fonts.ready;measure();addEventListener('resize',measure);
+  $('news-close').onclick=()=>{news.hidden=true;document.body.classList.remove('has-news');map.invalidateSize({pan:false});try{localStorage.setItem('scanmap-notice',key)}catch(e){}};
+})();
 // 經緯線
 map.createPane('grid').style.zIndex=250;
 const tag=(at,html,anchor)=>L.marker(at,{zIndexOffset:-2000,interactive:false,keyboard:false,icon:L.divIcon({className:'deg',html,iconSize:null,iconAnchor:anchor})});

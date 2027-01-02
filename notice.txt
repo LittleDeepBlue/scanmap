@@ -1,0 +1,6 @@
+# 網站公告：一行一則，改完按 Commit changes 就會更新。
+# 沒有任何公告內容時（只剩 # 開頭的行），公告列自動隱藏。
+# 附連結的寫法：[顯示文字](https://網址)
+#
+# 範例（拿掉最前面的 # 就會顯示）：
+# 新增掃描！歡迎到 [Sketchfab](https://sketchfab.com/littledeepblue/models) 看看
