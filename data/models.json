@@ -1180,35 +1180,17 @@
   "art": "其他",
   "thumb": "https://media.sketchfab.com/models/eeb4789b0b424b98a4dc1d4a276d44eb/thumbnails/677d823954564e59b61b17fed3498cc9/74fcef0de050476e9e87915a1f14cd41.jpeg",
   "img": "https://media.sketchfab.com/models/eeb4789b0b424b98a4dc1d4a276d44eb/thumbnails/677d823954564e59b61b17fed3498cc9/47663f40c10d4223a8e85777f7429cae.jpeg",
-  "mod": "2026-12-25"
- },
- {
-  "uid": "",
-  "key": "e19d27038237",
-  "name": "坪林觀音台 觀音神像",
-  "date": "20221120",
-  "at": [
-   24.93935380649812,
-   121.71245655089406
-  ],
-  "addr": "新北市坪林區",
-  "rough": false,
-  "desc": "",
-  "kind": "其他",
-  "art": "其他",
-  "thumb": "",
-  "img": "",
   "photos": [
    {
-    "src": "photos/20221120_%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0_%E8%A7%80%E9%9F%B3%E7%A5%9E%E5%83%8F_1.webp",
+    "src": "photos/20221122_%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0_%E8%A7%80%E9%9F%B3%E5%83%8F(%E9%BB%9E%E9%9B%B2)_1.webp",
     "cap": ""
    },
    {
-    "src": "photos/20221120_%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0_%E8%A7%80%E9%9F%B3%E7%A5%9E%E5%83%8F_2.webp",
+    "src": "photos/20221122_%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0_%E8%A7%80%E9%9F%B3%E5%83%8F(%E9%BB%9E%E9%9B%B2)_2.webp",
     "cap": ""
    },
    {
-    "src": "photos/20221120_%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0_%E8%A7%80%E9%9F%B3%E7%A5%9E%E5%83%8F_3.webp",
+    "src": "photos/20221122_%E5%9D%AA%E6%9E%97%E8%A7%80%E9%9F%B3%E5%8F%B0_%E8%A7%80%E9%9F%B3%E5%83%8F(%E9%BB%9E%E9%9B%B2)_3.webp",
     "cap": ""
    }
   ],
